@@ -1,0 +1,857 @@
+[
+  {
+    "system": "EWS-Pangan-Jatim-ASML-S2",
+    "method": "TimeMixer + Asym-VW-ACI",
+    "generated_at": "2026-11-23",
+    "commodity": "Cabai Rawit",
+    "unit": "kg",
+    "region": "Kab. Banyuwangi",
+    "alert_level": "AMAN",
+    "horizon_weeks": 1,
+    "metrics": {
+      "current_price_idr": 50250,
+      "point_forecast_idr": 49864,
+      "interval_lower_idr": 45604,
+      "interval_upper_idr": 56931,
+      "spike_threshold_idr": 61440,
+      "conformal_spike_risk_pct": 2.0
+    },
+    "message_id": "[AMAN] Cabai Rawit — Kab. Banyuwangi (H+1 minggu): kisaran Rp 45.604 - Rp 56.931/kg, ambang lonjakan Rp 61.440/kg (risiko konformal 2%)."
+  },
+  {
+    "system": "EWS-Pangan-Jatim-ASML-S2",
+    "method": "TimeMixer + Asym-VW-ACI",
+    "generated_at": "2026-11-23",
+    "commodity": "Cabai Rawit",
+    "unit": "kg",
+    "region": "Kab. Jember",
+    "alert_level": "AMAN",
+    "horizon_weeks": 1,
+    "metrics": {
+      "current_price_idr": 42400,
+      "point_forecast_idr": 41355,
+      "interval_lower_idr": 34823,
+      "interval_upper_idr": 49239,
+      "spike_threshold_idr": 59430,
+      "conformal_spike_risk_pct": 0.3
+    },
+    "message_id": "[AMAN] Cabai Rawit — Kab. Jember (H+1 minggu): kisaran Rp 34.823 - Rp 49.239/kg, ambang lonjakan Rp 59.430/kg (risiko konformal 0%)."
+  },
+  {
+    "system": "EWS-Pangan-Jatim-ASML-S2",
+    "method": "TimeMixer + Asym-VW-ACI",
+    "generated_at": "2026-11-23",
+    "commodity": "Cabai Rawit",
+    "unit": "kg",
+    "region": "Kab. Sumenep",
+    "alert_level": "WASPADA",
+    "horizon_weeks": 1,
+    "metrics": {
+      "current_price_idr": 52000,
+      "point_forecast_idr": 52856,
+      "interval_lower_idr": 43242,
+      "interval_upper_idr": 63692,
+      "spike_threshold_idr": 54900,
+      "conformal_spike_risk_pct": 38.5
+    },
+    "message_id": "[WASPADA] Cabai Rawit — Kab. Sumenep (H+1 minggu): kisaran Rp 43.242 - Rp 63.692/kg, ambang lonjakan Rp 54.900/kg (risiko konformal 38%)."
+  },
+  {
+    "system": "EWS-Pangan-Jatim-ASML-S2",
+    "method": "TimeMixer + Asym-VW-ACI",
+    "generated_at": "2026-11-23",
+    "commodity": "Cabai Rawit",
+    "unit": "kg",
+    "region": "Kota Blitar",
+    "alert_level": "AMAN",
+    "horizon_weeks": 1,
+    "metrics": {
+      "current_price_idr": 45650,
+      "point_forecast_idr": 44775,
+      "interval_lower_idr": 34821,
+      "interval_upper_idr": 58394,
+      "spike_threshold_idr": 58890,
+      "conformal_spike_risk_pct": 2.0
+    },
+    "message_id": "[AMAN] Cabai Rawit — Kota Blitar (H+1 minggu): kisaran Rp 34.821 - Rp 58.394/kg, ambang lonjakan Rp 58.890/kg (risiko konformal 2%)."
+  },
+  {
+    "system": "EWS-Pangan-Jatim-ASML-S2",
+    "method": "TimeMixer + Asym-VW-ACI",
+    "generated_at": "2026-11-23",
+    "commodity": "Cabai Rawit",
+    "unit": "kg",
+    "region": "Kota Kediri",
+    "alert_level": "WASPADA",
+    "horizon_weeks": 1,
+    "metrics": {
+      "current_price_idr": 57400,
+      "point_forecast_idr": 58067,
+      "interval_lower_idr": 51516,
+      "interval_upper_idr": 68304,
+      "spike_threshold_idr": 64380,
+      "conformal_spike_risk_pct": 16.1
+    },
+    "message_id": "[WASPADA] Cabai Rawit — Kota Kediri (H+1 minggu): kisaran Rp 51.516 - Rp 68.304/kg, ambang lonjakan Rp 64.380/kg (risiko konformal 16%)."
+  },
+  {
+    "system": "EWS-Pangan-Jatim-ASML-S2",
+    "method": "TimeMixer + Asym-VW-ACI",
+    "generated_at": "2026-11-23",
+    "commodity": "Cabai Rawit",
+    "unit": "kg",
+    "region": "Kota Madiun",
+    "alert_level": "WASPADA",
+    "horizon_weeks": 1,
+    "metrics": {
+      "current_price_idr": 59000,
+      "point_forecast_idr": 58426,
+      "interval_lower_idr": 49184,
+      "interval_upper_idr": 70084,
+      "spike_threshold_idr": 69150,
+      "conformal_spike_risk_pct": 6.2
+    },
+    "message_id": "[WASPADA] Cabai Rawit — Kota Madiun (H+1 minggu): kisaran Rp 49.184 - Rp 70.084/kg, ambang lonjakan Rp 69.150/kg (risiko konformal 6%)."
+  },
+  {
+    "system": "EWS-Pangan-Jatim-ASML-S2",
+    "method": "TimeMixer + Asym-VW-ACI",
+    "generated_at": "2026-11-23",
+    "commodity": "Cabai Rawit",
+    "unit": "kg",
+    "region": "Kota Malang",
+    "alert_level": "AMAN",
+    "horizon_weeks": 1,
+    "metrics": {
+      "current_price_idr": 52750,
+      "point_forecast_idr": 52312,
+      "interval_lower_idr": 43973,
+      "interval_upper_idr": 61280,
+      "spike_threshold_idr": 67290,
+      "conformal_spike_risk_pct": 1.7
+    },
+    "message_id": "[AMAN] Cabai Rawit — Kota Malang (H+1 minggu): kisaran Rp 43.973 - Rp 61.280/kg, ambang lonjakan Rp 67.290/kg (risiko konformal 2%)."
+  },
+  {
+    "system": "EWS-Pangan-Jatim-ASML-S2",
+    "method": "TimeMixer + Asym-VW-ACI",
+    "generated_at": "2026-11-23",
+    "commodity": "Cabai Rawit",
+    "unit": "kg",
+    "region": "Kota Probolinggo",
+    "alert_level": "WASPADA",
+    "horizon_weeks": 1,
+    "metrics": {
+      "current_price_idr": 52000,
+      "point_forecast_idr": 50250,
+      "interval_lower_idr": 41919,
+      "interval_upper_idr": 66273,
+      "spike_threshold_idr": 63000,
+      "conformal_spike_risk_pct": 5.9
+    },
+    "message_id": "[WASPADA] Cabai Rawit — Kota Probolinggo (H+1 minggu): kisaran Rp 41.919 - Rp 66.273/kg, ambang lonjakan Rp 63.000/kg (risiko konformal 6%)."
+  },
+  {
+    "system": "EWS-Pangan-Jatim-ASML-S2",
+    "method": "TimeMixer + Asym-VW-ACI",
+    "generated_at": "2026-11-23",
+    "commodity": "Cabai Rawit",
+    "unit": "kg",
+    "region": "Kota Surabaya",
+    "alert_level": "WASPADA",
+    "horizon_weeks": 1,
+    "metrics": {
+      "current_price_idr": 54400,
+      "point_forecast_idr": 54134,
+      "interval_lower_idr": 45558,
+      "interval_upper_idr": 63240,
+      "spike_threshold_idr": 62040,
+      "conformal_spike_risk_pct": 12.9
+    },
+    "message_id": "[WASPADA] Cabai Rawit — Kota Surabaya (H+1 minggu): kisaran Rp 45.558 - Rp 63.240/kg, ambang lonjakan Rp 62.040/kg (risiko konformal 13%)."
+  },
+  {
+    "system": "EWS-Pangan-Jatim-ASML-S2",
+    "method": "TimeMixer + Asym-VW-ACI",
+    "generated_at": "2026-11-23",
+    "commodity": "Bawang Merah",
+    "unit": "kg",
+    "region": "Kab. Banyuwangi",
+    "alert_level": "AMAN",
+    "horizon_weeks": 1,
+    "metrics": {
+      "current_price_idr": 31500,
+      "point_forecast_idr": 31716,
+      "interval_lower_idr": 30121,
+      "interval_upper_idr": 33703,
+      "spike_threshold_idr": 35100,
+      "conformal_spike_risk_pct": 3.6
+    },
+    "message_id": "[AMAN] Bawang Merah — Kab. Banyuwangi (H+1 minggu): kisaran Rp 30.121 - Rp 33.703/kg, ambang lonjakan Rp 35.100/kg (risiko konformal 4%)."
+  },
+  {
+    "system": "EWS-Pangan-Jatim-ASML-S2",
+    "method": "TimeMixer + Asym-VW-ACI",
+    "generated_at": "2026-11-23",
+    "commodity": "Bawang Merah",
+    "unit": "kg",
+    "region": "Kab. Jember",
+    "alert_level": "AMAN",
+    "horizon_weeks": 1,
+    "metrics": {
+      "current_price_idr": 30350,
+      "point_forecast_idr": 30222,
+      "interval_lower_idr": 28705,
+      "interval_upper_idr": 32138,
+      "spike_threshold_idr": 34890,
+      "conformal_spike_risk_pct": 0.8
+    },
+    "message_id": "[AMAN] Bawang Merah — Kab. Jember (H+1 minggu): kisaran Rp 28.705 - Rp 32.138/kg, ambang lonjakan Rp 34.890/kg (risiko konformal 1%)."
+  },
+  {
+    "system": "EWS-Pangan-Jatim-ASML-S2",
+    "method": "TimeMixer + Asym-VW-ACI",
+    "generated_at": "2026-11-23",
+    "commodity": "Bawang Merah",
+    "unit": "kg",
+    "region": "Kab. Sumenep",
+    "alert_level": "AMAN",
+    "horizon_weeks": 1,
+    "metrics": {
+      "current_price_idr": 29000,
+      "point_forecast_idr": 29084,
+      "interval_lower_idr": 27401,
+      "interval_upper_idr": 31217,
+      "spike_threshold_idr": 34800,
+      "conformal_spike_risk_pct": 0.4
+    },
+    "message_id": "[AMAN] Bawang Merah — Kab. Sumenep (H+1 minggu): kisaran Rp 27.401 - Rp 31.217/kg, ambang lonjakan Rp 34.800/kg (risiko konformal 0%)."
+  },
+  {
+    "system": "EWS-Pangan-Jatim-ASML-S2",
+    "method": "TimeMixer + Asym-VW-ACI",
+    "generated_at": "2026-11-23",
+    "commodity": "Bawang Merah",
+    "unit": "kg",
+    "region": "Kota Blitar",
+    "alert_level": "AMAN",
+    "horizon_weeks": 1,
+    "metrics": {
+      "current_price_idr": 28000,
+      "point_forecast_idr": 26688,
+      "interval_lower_idr": 24682,
+      "interval_upper_idr": 30258,
+      "spike_threshold_idr": 33900,
+      "conformal_spike_risk_pct": 0.3
+    },
+    "message_id": "[AMAN] Bawang Merah — Kota Blitar (H+1 minggu): kisaran Rp 24.682 - Rp 30.258/kg, ambang lonjakan Rp 33.900/kg (risiko konformal 0%)."
+  },
+  {
+    "system": "EWS-Pangan-Jatim-ASML-S2",
+    "method": "TimeMixer + Asym-VW-ACI",
+    "generated_at": "2026-11-23",
+    "commodity": "Bawang Merah",
+    "unit": "kg",
+    "region": "Kota Kediri",
+    "alert_level": "AMAN",
+    "horizon_weeks": 1,
+    "metrics": {
+      "current_price_idr": 32000,
+      "point_forecast_idr": 32881,
+      "interval_lower_idr": 30570,
+      "interval_upper_idr": 35241,
+      "spike_threshold_idr": 36000,
+      "conformal_spike_risk_pct": 4.2
+    },
+    "message_id": "[AMAN] Bawang Merah — Kota Kediri (H+1 minggu): kisaran Rp 30.570 - Rp 35.241/kg, ambang lonjakan Rp 36.000/kg (risiko konformal 4%)."
+  },
+  {
+    "system": "EWS-Pangan-Jatim-ASML-S2",
+    "method": "TimeMixer + Asym-VW-ACI",
+    "generated_at": "2026-11-23",
+    "commodity": "Bawang Merah",
+    "unit": "kg",
+    "region": "Kota Madiun",
+    "alert_level": "AMAN",
+    "horizon_weeks": 1,
+    "metrics": {
+      "current_price_idr": 32250,
+      "point_forecast_idr": 32898,
+      "interval_lower_idr": 31071,
+      "interval_upper_idr": 35291,
+      "spike_threshold_idr": 36500,
+      "conformal_spike_risk_pct": 3.1
+    },
+    "message_id": "[AMAN] Bawang Merah — Kota Madiun (H+1 minggu): kisaran Rp 31.071 - Rp 35.291/kg, ambang lonjakan Rp 36.500/kg (risiko konformal 3%)."
+  },
+  {
+    "system": "EWS-Pangan-Jatim-ASML-S2",
+    "method": "TimeMixer + Asym-VW-ACI",
+    "generated_at": "2026-11-23",
+    "commodity": "Bawang Merah",
+    "unit": "kg",
+    "region": "Kota Malang",
+    "alert_level": "AMAN",
+    "horizon_weeks": 1,
+    "metrics": {
+      "current_price_idr": 36250,
+      "point_forecast_idr": 36825,
+      "interval_lower_idr": 34337,
+      "interval_upper_idr": 39492,
+      "spike_threshold_idr": 40200,
+      "conformal_spike_risk_pct": 4.1
+    },
+    "message_id": "[AMAN] Bawang Merah — Kota Malang (H+1 minggu): kisaran Rp 34.337 - Rp 39.492/kg, ambang lonjakan Rp 40.200/kg (risiko konformal 4%)."
+  },
+  {
+    "system": "EWS-Pangan-Jatim-ASML-S2",
+    "method": "TimeMixer + Asym-VW-ACI",
+    "generated_at": "2026-11-23",
+    "commodity": "Bawang Merah",
+    "unit": "kg",
+    "region": "Kota Probolinggo",
+    "alert_level": "AMAN",
+    "horizon_weeks": 1,
+    "metrics": {
+      "current_price_idr": 32000,
+      "point_forecast_idr": 32294,
+      "interval_lower_idr": 30464,
+      "interval_upper_idr": 34783,
+      "spike_threshold_idr": 36655,
+      "conformal_spike_risk_pct": 2.1
+    },
+    "message_id": "[AMAN] Bawang Merah — Kota Probolinggo (H+1 minggu): kisaran Rp 30.464 - Rp 34.783/kg, ambang lonjakan Rp 36.655/kg (risiko konformal 2%)."
+  },
+  {
+    "system": "EWS-Pangan-Jatim-ASML-S2",
+    "method": "TimeMixer + Asym-VW-ACI",
+    "generated_at": "2026-11-23",
+    "commodity": "Bawang Merah",
+    "unit": "kg",
+    "region": "Kota Surabaya",
+    "alert_level": "AMAN",
+    "horizon_weeks": 1,
+    "metrics": {
+      "current_price_idr": 33750,
+      "point_forecast_idr": 33514,
+      "interval_lower_idr": 31348,
+      "interval_upper_idr": 35643,
+      "spike_threshold_idr": 38250,
+      "conformal_spike_risk_pct": 1.8
+    },
+    "message_id": "[AMAN] Bawang Merah — Kota Surabaya (H+1 minggu): kisaran Rp 31.348 - Rp 35.643/kg, ambang lonjakan Rp 38.250/kg (risiko konformal 2%)."
+  },
+  {
+    "system": "EWS-Pangan-Jatim-ASML-S2",
+    "method": "TimeMixer + Asym-VW-ACI",
+    "generated_at": "2026-11-23",
+    "commodity": "Minyak Goreng",
+    "unit": "liter",
+    "region": "Kab. Banyuwangi",
+    "alert_level": "AMAN",
+    "horizon_weeks": 1,
+    "metrics": {
+      "current_price_idr": 23100,
+      "point_forecast_idr": 23128,
+      "interval_lower_idr": 22892,
+      "interval_upper_idr": 23514,
+      "spike_threshold_idr": 23988,
+      "conformal_spike_risk_pct": 1.1
+    },
+    "message_id": "[AMAN] Minyak Goreng — Kab. Banyuwangi (H+1 minggu): kisaran Rp 22.892 - Rp 23.514/liter, ambang lonjakan Rp 23.988/liter (risiko konformal 1%)."
+  },
+  {
+    "system": "EWS-Pangan-Jatim-ASML-S2",
+    "method": "TimeMixer + Asym-VW-ACI",
+    "generated_at": "2026-11-23",
+    "commodity": "Minyak Goreng",
+    "unit": "liter",
+    "region": "Kab. Jember",
+    "alert_level": "AMAN",
+    "horizon_weeks": 1,
+    "metrics": {
+      "current_price_idr": 22600,
+      "point_forecast_idr": 22647,
+      "interval_lower_idr": 22476,
+      "interval_upper_idr": 22935,
+      "spike_threshold_idr": 23940,
+      "conformal_spike_risk_pct": 0.3
+    },
+    "message_id": "[AMAN] Minyak Goreng — Kab. Jember (H+1 minggu): kisaran Rp 22.476 - Rp 22.935/liter, ambang lonjakan Rp 23.940/liter (risiko konformal 0%)."
+  },
+  {
+    "system": "EWS-Pangan-Jatim-ASML-S2",
+    "method": "TimeMixer + Asym-VW-ACI",
+    "generated_at": "2026-11-23",
+    "commodity": "Minyak Goreng",
+    "unit": "liter",
+    "region": "Kab. Sumenep",
+    "alert_level": "AMAN",
+    "horizon_weeks": 1,
+    "metrics": {
+      "current_price_idr": 20500,
+      "point_forecast_idr": 20391,
+      "interval_lower_idr": 20166,
+      "interval_upper_idr": 20816,
+      "spike_threshold_idr": 21971,
+      "conformal_spike_risk_pct": 0.3
+    },
+    "message_id": "[AMAN] Minyak Goreng — Kab. Sumenep (H+1 minggu): kisaran Rp 20.166 - Rp 20.816/liter, ambang lonjakan Rp 21.971/liter (risiko konformal 0%)."
+  },
+  {
+    "system": "EWS-Pangan-Jatim-ASML-S2",
+    "method": "TimeMixer + Asym-VW-ACI",
+    "generated_at": "2026-11-23",
+    "commodity": "Minyak Goreng",
+    "unit": "liter",
+    "region": "Kota Blitar",
+    "alert_level": "AMAN",
+    "horizon_weeks": 1,
+    "metrics": {
+      "current_price_idr": 22050,
+      "point_forecast_idr": 22094,
+      "interval_lower_idr": 21979,
+      "interval_upper_idr": 22776,
+      "spike_threshold_idr": 23152,
+      "conformal_spike_risk_pct": 0.6
+    },
+    "message_id": "[AMAN] Minyak Goreng — Kota Blitar (H+1 minggu): kisaran Rp 21.979 - Rp 22.776/liter, ambang lonjakan Rp 23.152/liter (risiko konformal 1%)."
+  },
+  {
+    "system": "EWS-Pangan-Jatim-ASML-S2",
+    "method": "TimeMixer + Asym-VW-ACI",
+    "generated_at": "2026-11-23",
+    "commodity": "Minyak Goreng",
+    "unit": "liter",
+    "region": "Kota Kediri",
+    "alert_level": "AMAN",
+    "horizon_weeks": 1,
+    "metrics": {
+      "current_price_idr": 21950,
+      "point_forecast_idr": 21977,
+      "interval_lower_idr": 21812,
+      "interval_upper_idr": 22224,
+      "spike_threshold_idr": 23048,
+      "conformal_spike_risk_pct": 0.6
+    },
+    "message_id": "[AMAN] Minyak Goreng — Kota Kediri (H+1 minggu): kisaran Rp 21.812 - Rp 22.224/liter, ambang lonjakan Rp 23.048/liter (risiko konformal 1%)."
+  },
+  {
+    "system": "EWS-Pangan-Jatim-ASML-S2",
+    "method": "TimeMixer + Asym-VW-ACI",
+    "generated_at": "2026-11-23",
+    "commodity": "Minyak Goreng",
+    "unit": "liter",
+    "region": "Kota Madiun",
+    "alert_level": "AMAN",
+    "horizon_weeks": 1,
+    "metrics": {
+      "current_price_idr": 23100,
+      "point_forecast_idr": 23130,
+      "interval_lower_idr": 22894,
+      "interval_upper_idr": 23867,
+      "spike_threshold_idr": 24255,
+      "conformal_spike_risk_pct": 0.6
+    },
+    "message_id": "[AMAN] Minyak Goreng — Kota Madiun (H+1 minggu): kisaran Rp 22.894 - Rp 23.867/liter, ambang lonjakan Rp 24.255/liter (risiko konformal 1%)."
+  },
+  {
+    "system": "EWS-Pangan-Jatim-ASML-S2",
+    "method": "TimeMixer + Asym-VW-ACI",
+    "generated_at": "2026-11-23",
+    "commodity": "Minyak Goreng",
+    "unit": "liter",
+    "region": "Kota Malang",
+    "alert_level": "AMAN",
+    "horizon_weeks": 1,
+    "metrics": {
+      "current_price_idr": 22200,
+      "point_forecast_idr": 22219,
+      "interval_lower_idr": 21992,
+      "interval_upper_idr": 22866,
+      "spike_threshold_idr": 23310,
+      "conformal_spike_risk_pct": 0.6
+    },
+    "message_id": "[AMAN] Minyak Goreng — Kota Malang (H+1 minggu): kisaran Rp 21.992 - Rp 22.866/liter, ambang lonjakan Rp 23.310/liter (risiko konformal 1%)."
+  },
+  {
+    "system": "EWS-Pangan-Jatim-ASML-S2",
+    "method": "TimeMixer + Asym-VW-ACI",
+    "generated_at": "2026-11-23",
+    "commodity": "Minyak Goreng",
+    "unit": "liter",
+    "region": "Kota Probolinggo",
+    "alert_level": "AMAN",
+    "horizon_weeks": 1,
+    "metrics": {
+      "current_price_idr": 20650,
+      "point_forecast_idr": 20671,
+      "interval_lower_idr": 20249,
+      "interval_upper_idr": 20958,
+      "spike_threshold_idr": 21892,
+      "conformal_spike_risk_pct": 0.3
+    },
+    "message_id": "[AMAN] Minyak Goreng — Kota Probolinggo (H+1 minggu): kisaran Rp 20.249 - Rp 20.958/liter, ambang lonjakan Rp 21.892/liter (risiko konformal 0%)."
+  },
+  {
+    "system": "EWS-Pangan-Jatim-ASML-S2",
+    "method": "TimeMixer + Asym-VW-ACI",
+    "generated_at": "2026-11-23",
+    "commodity": "Minyak Goreng",
+    "unit": "liter",
+    "region": "Kota Surabaya",
+    "alert_level": "AMAN",
+    "horizon_weeks": 1,
+    "metrics": {
+      "current_price_idr": 22200,
+      "point_forecast_idr": 22226,
+      "interval_lower_idr": 22063,
+      "interval_upper_idr": 22459,
+      "spike_threshold_idr": 23310,
+      "conformal_spike_risk_pct": 0.6
+    },
+    "message_id": "[AMAN] Minyak Goreng — Kota Surabaya (H+1 minggu): kisaran Rp 22.063 - Rp 22.459/liter, ambang lonjakan Rp 23.310/liter (risiko konformal 1%)."
+  },
+  {
+    "system": "EWS-Pangan-Jatim-ASML-S2",
+    "method": "TimeMixer + Asym-VW-ACI",
+    "generated_at": "2026-11-23",
+    "commodity": "Gula Pasir",
+    "unit": "kg",
+    "region": "Kab. Banyuwangi",
+    "alert_level": "AMAN",
+    "horizon_weeks": 1,
+    "metrics": {
+      "current_price_idr": 18850,
+      "point_forecast_idr": 18831,
+      "interval_lower_idr": 18717,
+      "interval_upper_idr": 19307,
+      "spike_threshold_idr": 19478,
+      "conformal_spike_risk_pct": 1.3
+    },
+    "message_id": "[AMAN] Gula Pasir — Kab. Banyuwangi (H+1 minggu): kisaran Rp 18.717 - Rp 19.307/kg, ambang lonjakan Rp 19.478/kg (risiko konformal 1%)."
+  },
+  {
+    "system": "EWS-Pangan-Jatim-ASML-S2",
+    "method": "TimeMixer + Asym-VW-ACI",
+    "generated_at": "2026-11-23",
+    "commodity": "Gula Pasir",
+    "unit": "kg",
+    "region": "Kab. Jember",
+    "alert_level": "AMAN",
+    "horizon_weeks": 1,
+    "metrics": {
+      "current_price_idr": 18350,
+      "point_forecast_idr": 18295,
+      "interval_lower_idr": 18258,
+      "interval_upper_idr": 18602,
+      "spike_threshold_idr": 19268,
+      "conformal_spike_risk_pct": 0.4
+    },
+    "message_id": "[AMAN] Gula Pasir — Kab. Jember (H+1 minggu): kisaran Rp 18.258 - Rp 18.602/kg, ambang lonjakan Rp 19.268/kg (risiko konformal 0%)."
+  },
+  {
+    "system": "EWS-Pangan-Jatim-ASML-S2",
+    "method": "TimeMixer + Asym-VW-ACI",
+    "generated_at": "2026-11-23",
+    "commodity": "Gula Pasir",
+    "unit": "kg",
+    "region": "Kab. Sumenep",
+    "alert_level": "AMAN",
+    "horizon_weeks": 1,
+    "metrics": {
+      "current_price_idr": 18750,
+      "point_forecast_idr": 18704,
+      "interval_lower_idr": 18568,
+      "interval_upper_idr": 19293,
+      "spike_threshold_idr": 19688,
+      "conformal_spike_risk_pct": 0.4
+    },
+    "message_id": "[AMAN] Gula Pasir — Kab. Sumenep (H+1 minggu): kisaran Rp 18.568 - Rp 19.293/kg, ambang lonjakan Rp 19.688/kg (risiko konformal 0%)."
+  },
+  {
+    "system": "EWS-Pangan-Jatim-ASML-S2",
+    "method": "TimeMixer + Asym-VW-ACI",
+    "generated_at": "2026-11-23",
+    "commodity": "Gula Pasir",
+    "unit": "kg",
+    "region": "Kota Blitar",
+    "alert_level": "AMAN",
+    "horizon_weeks": 1,
+    "metrics": {
+      "current_price_idr": 17950,
+      "point_forecast_idr": 17908,
+      "interval_lower_idr": 17796,
+      "interval_upper_idr": 18261,
+      "spike_threshold_idr": 19201,
+      "conformal_spike_risk_pct": 0.4
+    },
+    "message_id": "[AMAN] Gula Pasir — Kota Blitar (H+1 minggu): kisaran Rp 17.796 - Rp 18.261/kg, ambang lonjakan Rp 19.201/kg (risiko konformal 0%)."
+  },
+  {
+    "system": "EWS-Pangan-Jatim-ASML-S2",
+    "method": "TimeMixer + Asym-VW-ACI",
+    "generated_at": "2026-11-23",
+    "commodity": "Gula Pasir",
+    "unit": "kg",
+    "region": "Kota Kediri",
+    "alert_level": "AMAN",
+    "horizon_weeks": 1,
+    "metrics": {
+      "current_price_idr": 18200,
+      "point_forecast_idr": 18157,
+      "interval_lower_idr": 18103,
+      "interval_upper_idr": 18626,
+      "spike_threshold_idr": 18952,
+      "conformal_spike_risk_pct": 0.4
+    },
+    "message_id": "[AMAN] Gula Pasir — Kota Kediri (H+1 minggu): kisaran Rp 18.103 - Rp 18.626/kg, ambang lonjakan Rp 18.952/kg (risiko konformal 0%)."
+  },
+  {
+    "system": "EWS-Pangan-Jatim-ASML-S2",
+    "method": "TimeMixer + Asym-VW-ACI",
+    "generated_at": "2026-11-23",
+    "commodity": "Gula Pasir",
+    "unit": "kg",
+    "region": "Kota Madiun",
+    "alert_level": "AMAN",
+    "horizon_weeks": 1,
+    "metrics": {
+      "current_price_idr": 18800,
+      "point_forecast_idr": 18749,
+      "interval_lower_idr": 18647,
+      "interval_upper_idr": 19367,
+      "spike_threshold_idr": 19759,
+      "conformal_spike_risk_pct": 0.4
+    },
+    "message_id": "[AMAN] Gula Pasir — Kota Madiun (H+1 minggu): kisaran Rp 18.647 - Rp 19.367/kg, ambang lonjakan Rp 19.759/kg (risiko konformal 0%)."
+  },
+  {
+    "system": "EWS-Pangan-Jatim-ASML-S2",
+    "method": "TimeMixer + Asym-VW-ACI",
+    "generated_at": "2026-11-23",
+    "commodity": "Gula Pasir",
+    "unit": "kg",
+    "region": "Kota Malang",
+    "alert_level": "WASPADA",
+    "horizon_weeks": 1,
+    "metrics": {
+      "current_price_idr": 18500,
+      "point_forecast_idr": 18446,
+      "interval_lower_idr": 18357,
+      "interval_upper_idr": 18980,
+      "spike_threshold_idr": 18896,
+      "conformal_spike_risk_pct": 5.3
+    },
+    "message_id": "[WASPADA] Gula Pasir — Kota Malang (H+1 minggu): kisaran Rp 18.357 - Rp 18.980/kg, ambang lonjakan Rp 18.896/kg (risiko konformal 5%)."
+  },
+  {
+    "system": "EWS-Pangan-Jatim-ASML-S2",
+    "method": "TimeMixer + Asym-VW-ACI",
+    "generated_at": "2026-11-23",
+    "commodity": "Gula Pasir",
+    "unit": "kg",
+    "region": "Kota Probolinggo",
+    "alert_level": "AMAN",
+    "horizon_weeks": 1,
+    "metrics": {
+      "current_price_idr": 18200,
+      "point_forecast_idr": 18185,
+      "interval_lower_idr": 18131,
+      "interval_upper_idr": 18511,
+      "spike_threshold_idr": 19110,
+      "conformal_spike_risk_pct": 0.4
+    },
+    "message_id": "[AMAN] Gula Pasir — Kota Probolinggo (H+1 minggu): kisaran Rp 18.131 - Rp 18.511/kg, ambang lonjakan Rp 19.110/kg (risiko konformal 0%)."
+  },
+  {
+    "system": "EWS-Pangan-Jatim-ASML-S2",
+    "method": "TimeMixer + Asym-VW-ACI",
+    "generated_at": "2026-11-23",
+    "commodity": "Gula Pasir",
+    "unit": "kg",
+    "region": "Kota Surabaya",
+    "alert_level": "AMAN",
+    "horizon_weeks": 1,
+    "metrics": {
+      "current_price_idr": 18450,
+      "point_forecast_idr": 18418,
+      "interval_lower_idr": 18383,
+      "interval_upper_idr": 18727,
+      "spike_threshold_idr": 19294,
+      "conformal_spike_risk_pct": 0.4
+    },
+    "message_id": "[AMAN] Gula Pasir — Kota Surabaya (H+1 minggu): kisaran Rp 18.383 - Rp 18.727/kg, ambang lonjakan Rp 19.294/kg (risiko konformal 0%)."
+  },
+  {
+    "system": "EWS-Pangan-Jatim-ASML-S2",
+    "method": "TimeMixer + Asym-VW-ACI",
+    "generated_at": "2026-11-23",
+    "commodity": "Beras",
+    "unit": "kg",
+    "region": "Kab. Banyuwangi",
+    "alert_level": "AMAN",
+    "horizon_weeks": 1,
+    "metrics": {
+      "current_price_idr": 14850,
+      "point_forecast_idr": 14856,
+      "interval_lower_idr": 14788,
+      "interval_upper_idr": 15485,
+      "spike_threshold_idr": 15592,
+      "conformal_spike_risk_pct": 0.6
+    },
+    "message_id": "[AMAN] Beras — Kab. Banyuwangi (H+1 minggu): kisaran Rp 14.788 - Rp 15.485/kg, ambang lonjakan Rp 15.592/kg (risiko konformal 1%)."
+  },
+  {
+    "system": "EWS-Pangan-Jatim-ASML-S2",
+    "method": "TimeMixer + Asym-VW-ACI",
+    "generated_at": "2026-11-23",
+    "commodity": "Beras",
+    "unit": "kg",
+    "region": "Kab. Jember",
+    "alert_level": "AMAN",
+    "horizon_weeks": 1,
+    "metrics": {
+      "current_price_idr": 15150,
+      "point_forecast_idr": 15172,
+      "interval_lower_idr": 15111,
+      "interval_upper_idr": 15570,
+      "spike_threshold_idr": 15908,
+      "conformal_spike_risk_pct": 0.6
+    },
+    "message_id": "[AMAN] Beras — Kab. Jember (H+1 minggu): kisaran Rp 15.111 - Rp 15.570/kg, ambang lonjakan Rp 15.908/kg (risiko konformal 1%)."
+  },
+  {
+    "system": "EWS-Pangan-Jatim-ASML-S2",
+    "method": "TimeMixer + Asym-VW-ACI",
+    "generated_at": "2026-11-23",
+    "commodity": "Beras",
+    "unit": "kg",
+    "region": "Kab. Sumenep",
+    "alert_level": "AMAN",
+    "horizon_weeks": 1,
+    "metrics": {
+      "current_price_idr": 14100,
+      "point_forecast_idr": 14129,
+      "interval_lower_idr": 14088,
+      "interval_upper_idr": 14734,
+      "spike_threshold_idr": 14805,
+      "conformal_spike_risk_pct": 1.1
+    },
+    "message_id": "[AMAN] Beras — Kab. Sumenep (H+1 minggu): kisaran Rp 14.088 - Rp 14.734/kg, ambang lonjakan Rp 14.805/kg (risiko konformal 1%)."
+  },
+  {
+    "system": "EWS-Pangan-Jatim-ASML-S2",
+    "method": "TimeMixer + Asym-VW-ACI",
+    "generated_at": "2026-11-23",
+    "commodity": "Beras",
+    "unit": "kg",
+    "region": "Kota Blitar",
+    "alert_level": "AMAN",
+    "horizon_weeks": 1,
+    "metrics": {
+      "current_price_idr": 14750,
+      "point_forecast_idr": 14768,
+      "interval_lower_idr": 14708,
+      "interval_upper_idr": 15156,
+      "spike_threshold_idr": 15488,
+      "conformal_spike_risk_pct": 0.6
+    },
+    "message_id": "[AMAN] Beras — Kota Blitar (H+1 minggu): kisaran Rp 14.708 - Rp 15.156/kg, ambang lonjakan Rp 15.488/kg (risiko konformal 1%)."
+  },
+  {
+    "system": "EWS-Pangan-Jatim-ASML-S2",
+    "method": "TimeMixer + Asym-VW-ACI",
+    "generated_at": "2026-11-23",
+    "commodity": "Beras",
+    "unit": "kg",
+    "region": "Kota Kediri",
+    "alert_level": "AMAN",
+    "horizon_weeks": 1,
+    "metrics": {
+      "current_price_idr": 14750,
+      "point_forecast_idr": 14765,
+      "interval_lower_idr": 14695,
+      "interval_upper_idr": 14902,
+      "spike_threshold_idr": 15488,
+      "conformal_spike_risk_pct": 0.6
+    },
+    "message_id": "[AMAN] Beras — Kota Kediri (H+1 minggu): kisaran Rp 14.695 - Rp 14.902/kg, ambang lonjakan Rp 15.488/kg (risiko konformal 1%)."
+  },
+  {
+    "system": "EWS-Pangan-Jatim-ASML-S2",
+    "method": "TimeMixer + Asym-VW-ACI",
+    "generated_at": "2026-11-23",
+    "commodity": "Beras",
+    "unit": "kg",
+    "region": "Kota Madiun",
+    "alert_level": "AMAN",
+    "horizon_weeks": 1,
+    "metrics": {
+      "current_price_idr": 16050,
+      "point_forecast_idr": 16060,
+      "interval_lower_idr": 15985,
+      "interval_upper_idr": 16749,
+      "spike_threshold_idr": 16889,
+      "conformal_spike_risk_pct": 0.6
+    },
+    "message_id": "[AMAN] Beras — Kota Madiun (H+1 minggu): kisaran Rp 15.985 - Rp 16.749/kg, ambang lonjakan Rp 16.889/kg (risiko konformal 1%)."
+  },
+  {
+    "system": "EWS-Pangan-Jatim-ASML-S2",
+    "method": "TimeMixer + Asym-VW-ACI",
+    "generated_at": "2026-11-23",
+    "commodity": "Beras",
+    "unit": "kg",
+    "region": "Kota Malang",
+    "alert_level": "AMAN",
+    "horizon_weeks": 1,
+    "metrics": {
+      "current_price_idr": 15750,
+      "point_forecast_idr": 15762,
+      "interval_lower_idr": 15654,
+      "interval_upper_idr": 16025,
+      "spike_threshold_idr": 16538,
+      "conformal_spike_risk_pct": 0.6
+    },
+    "message_id": "[AMAN] Beras — Kota Malang (H+1 minggu): kisaran Rp 15.654 - Rp 16.025/kg, ambang lonjakan Rp 16.538/kg (risiko konformal 1%)."
+  },
+  {
+    "system": "EWS-Pangan-Jatim-ASML-S2",
+    "method": "TimeMixer + Asym-VW-ACI",
+    "generated_at": "2026-11-23",
+    "commodity": "Beras",
+    "unit": "kg",
+    "region": "Kota Probolinggo",
+    "alert_level": "AMAN",
+    "horizon_weeks": 1,
+    "metrics": {
+      "current_price_idr": 15000,
+      "point_forecast_idr": 15013,
+      "interval_lower_idr": 14952,
+      "interval_upper_idr": 15407,
+      "spike_threshold_idr": 15750,
+      "conformal_spike_risk_pct": 0.6
+    },
+    "message_id": "[AMAN] Beras — Kota Probolinggo (H+1 minggu): kisaran Rp 14.952 - Rp 15.407/kg, ambang lonjakan Rp 15.750/kg (risiko konformal 1%)."
+  },
+  {
+    "system": "EWS-Pangan-Jatim-ASML-S2",
+    "method": "TimeMixer + Asym-VW-ACI",
+    "generated_at": "2026-11-23",
+    "commodity": "Beras",
+    "unit": "kg",
+    "region": "Kota Surabaya",
+    "alert_level": "AMAN",
+    "horizon_weeks": 1,
+    "metrics": {
+      "current_price_idr": 16250,
+      "point_forecast_idr": 16290,
+      "interval_lower_idr": 16228,
+      "interval_upper_idr": 16610,
+      "spike_threshold_idr": 16964,
+      "conformal_spike_risk_pct": 2.3
+    },
+    "message_id": "[AMAN] Beras — Kota Surabaya (H+1 minggu): kisaran Rp 16.228 - Rp 16.610/kg, ambang lonjakan Rp 16.964/kg (risiko konformal 2%)."
+  }
+]

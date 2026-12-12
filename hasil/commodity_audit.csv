@@ -1,0 +1,6 @@
+commodity,price_col,companion_col,unit,category,role,spike_threshold_pct,completeness_pct,missing_pct,test_completeness_pct,median_price,min_price,max_price,heteroscedasticity_elasticity,return_skewness,mase_scale,n_test_obs_h1,spike_rate_test_h1
+Cabai Rawit,Harga_Cabai_Rawit,Harga_Bawang_Merah,kg,Hortikultura (Volatilitas Ekstrem),Komoditas utama,20,99.8,0.2,100.0,30400.0,4500.0,92250.0,0.284,0.304,3556.58,1125,26.0
+Bawang Merah,Harga_Bawang_Merah,Harga_Cabai_Rawit,kg,Hortikultura (Volatilitas Tinggi),Uji hortikultura kedua,20,98.1,1.9,96.3,30000.0,11750.0,75500.0,0.166,0.282,1785.56,1083,12.6
+Minyak Goreng,Harga_Minyak,Harga_Gula,liter,Bahan Pokok (Stabil–Kejutan Pasokan),Uji generalisasi bahan pokok,5,71.8,28.2,58.6,17200.0,10050.0,25350.0,0.391,6.558,193.46,660,6.4
+Gula Pasir,Harga_Gula,Harga_Minyak,kg,Bahan Pokok (Stabil),Uji generalisasi bahan pokok,5,60.9,39.1,49.0,14050.0,11200.0,19250.0,0.386,0.885,141.67,549,2.9
+Beras,Harga_Beras,Harga_Gula,kg,Bahan Pokok Utama (Sangat Stabil),Uji generalisasi komoditas stabil,5,46.8,53.2,36.9,11550.0,8950.0,16350.0,0.398,-0.476,63.61,415,1.0

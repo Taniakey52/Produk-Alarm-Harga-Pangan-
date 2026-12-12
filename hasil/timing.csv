@@ -1,0 +1,16 @@
+commodity,model,train_s,predict_s,n_param
+Cabai Rawit,SVR,10.171118021011353,1.7597198486328125,3 hiperparameter x 3 horizon
+Cabai Rawit,TimeMixer (Base),17.749813318252563,0.46062541007995605,"34,572 bobot x 2 seed"
+Cabai Rawit,TimeMixer,14.927972078323364,0.5159304141998291,"34,732 bobot x 2 seed"
+Bawang Merah,SVR,8.452677011489868,1.4754033088684082,3 hiperparameter x 3 horizon
+Bawang Merah,TimeMixer (Base),13.585429191589355,0.45209312438964844,"34,572 bobot x 2 seed"
+Bawang Merah,TimeMixer,13.36493968963623,0.43109965324401855,"34,732 bobot x 2 seed"
+Minyak Goreng,SVR,4.438169956207275,1.0191309452056885,3 hiperparameter x 3 horizon
+Minyak Goreng,TimeMixer (Base),14.1460542678833,0.4417862892150879,"34,572 bobot x 2 seed"
+Minyak Goreng,TimeMixer,14.009093999862671,0.4662442207336426,"34,732 bobot x 2 seed"
+Gula Pasir,SVR,3.2017440795898438,0.885033369064331,3 hiperparameter x 3 horizon
+Gula Pasir,TimeMixer (Base),19.131575345993042,0.42760181427001953,"34,572 bobot x 2 seed"
+Gula Pasir,TimeMixer,17.85550808906555,0.4614827632904053,"34,732 bobot x 2 seed"
+Beras,SVR,1.4224762916564941,0.31832408905029297,3 hiperparameter x 3 horizon
+Beras,TimeMixer (Base),33.816462993621826,0.44816112518310547,"34,572 bobot x 2 seed"
+Beras,TimeMixer,31.929341554641724,0.45705413818359375,"34,732 bobot x 2 seed"

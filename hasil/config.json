@@ -1,0 +1,129 @@
+{
+  "title": "Sistem Peringatan Dini Lonjakan Harga Pangan Jawa Timur",
+  "train_end": "2022-12-31",
+  "val_end": "2024-06-30",
+  "horizons": [
+    1,
+    2,
+    4
+  ],
+  "alphas": [
+    0.2,
+    0.1,
+    0.05
+  ],
+  "gamma": 0.03,
+  "win": 52,
+  "rho": 0.985,
+  "tau": 6.0,
+  "models": [
+    "SVR",
+    "TimeMixer"
+  ],
+  "point_models": [
+    "Naive",
+    "Seasonal Naive",
+    "SVR",
+    "TimeMixer (Base)",
+    "TimeMixer"
+  ],
+  "methods": [
+    "Split Conformal",
+    "ACI",
+    "VW-ACI (Simetris)",
+    "Asym-VW-ACI"
+  ],
+  "commodities": [
+    "Cabai Rawit",
+    "Bawang Merah",
+    "Minyak Goreng",
+    "Gula Pasir",
+    "Beras"
+  ],
+  "commodity_specs": {
+    "Cabai Rawit": {
+      "col": "Harga_Cabai_Rawit",
+      "companion_col": "Harga_Bawang_Merah",
+      "companion_name": "Bawang Merah",
+      "unit": "kg",
+      "category": "Hortikultura (Volatilitas Ekstrem)",
+      "role": "Komoditas utama",
+      "spike_mult": 1.2,
+      "sens_mults": [
+        1.15,
+        1.2,
+        1.3
+      ],
+      "vol_floor": 0.03,
+      "default_umkm_qty": 25.0
+    },
+    "Bawang Merah": {
+      "col": "Harga_Bawang_Merah",
+      "companion_col": "Harga_Cabai_Rawit",
+      "companion_name": "Cabai Rawit",
+      "unit": "kg",
+      "category": "Hortikultura (Volatilitas Tinggi)",
+      "role": "Uji hortikultura kedua",
+      "spike_mult": 1.2,
+      "sens_mults": [
+        1.1,
+        1.15,
+        1.2
+      ],
+      "vol_floor": 0.02,
+      "default_umkm_qty": 20.0
+    },
+    "Minyak Goreng": {
+      "col": "Harga_Minyak",
+      "companion_col": "Harga_Gula",
+      "companion_name": "Gula Pasir",
+      "unit": "liter",
+      "category": "Bahan Pokok (Stabil\u2013Kejutan Pasokan)",
+      "role": "Uji generalisasi bahan pokok",
+      "spike_mult": 1.05,
+      "sens_mults": [
+        1.03,
+        1.05,
+        1.1
+      ],
+      "vol_floor": 0.005,
+      "default_umkm_qty": 40.0
+    },
+    "Gula Pasir": {
+      "col": "Harga_Gula",
+      "companion_col": "Harga_Minyak",
+      "companion_name": "Minyak Goreng",
+      "unit": "kg",
+      "category": "Bahan Pokok (Stabil)",
+      "role": "Uji generalisasi bahan pokok",
+      "spike_mult": 1.05,
+      "sens_mults": [
+        1.03,
+        1.05,
+        1.1
+      ],
+      "vol_floor": 0.005,
+      "default_umkm_qty": 30.0
+    },
+    "Beras": {
+      "col": "Harga_Beras",
+      "companion_col": "Harga_Gula",
+      "companion_name": "Gula Pasir",
+      "unit": "kg",
+      "category": "Bahan Pokok Utama (Sangat Stabil)",
+      "role": "Uji generalisasi komoditas stabil",
+      "spike_mult": 1.05,
+      "sens_mults": [
+        1.03,
+        1.05,
+        1.1
+      ],
+      "vol_floor": 0.005,
+      "default_umkm_qty": 50.0
+    }
+  },
+  "data_max_date": "2026-11-23",
+  "has_weather": true,
+  "weather_source": "Open-Meteo Historical Weather API (ERA5 Reanalysis, 2018-2026)",
+  "n_features": 22
+}
