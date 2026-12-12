@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistem Peringatan Dini Lonjakan Harga Pangan Jawa Timur — ASML S2 ITS</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --background: #F8FAFC;
+      --card: #FFFFFF;
+      --sidebar: #F1F5F9;
+      --border: #E2E8F0;
+      --foreground: #0F172A;
+      --muted-foreground: #475569;
+      --primary: #0F766E;
+      --primary-foreground: #FFFFFF;
+      --success: #059669;
+      --warning: #D97706;
+      --error: #DC2626;
+      --chart-1: #0F766E;
+      --chart-2: #2563EB;
+    }
+    html.dark {
+      --background: #0B1120;
+      --card: #111827;
+      --sidebar: #1E293B;
+      --border: #1F2937;
+      --foreground: #F8FAFC;
+      --muted-foreground: #94A3B8;
+      --primary: #14B8A6;
+      --primary-foreground: #042F2E;
+      --success: #10B981;
+      --warning: #F59E0B;
+      --error: #F87171;
+      --chart-1: #14B8A6;
+      --chart-2: #60A5FA;
+    }
+    body { font-family: "Inter", system-ui, -apple-system, sans-serif; }
+    code, .font-mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+  </style>
+  <style>
+    html { scroll-behavior: smooth; }
+    .math-eq {
+      font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+      letter-spacing: 0.01em;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .step-active {
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 10%, var(--card));
+    }
+    .tab-btn-active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased leading-relaxed">
+
+  <!-- TOP NAVIGATION -->
+  <header class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--background)]/95 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-bold text-sm shrink-0">S2</span>
+        <div class="min-w-0">
+          <div class="font-semibold text-sm truncate">Peringatan Dini Harga Pangan Jatim</div>
+          <div class="text-xs text-[var(--muted-foreground)] truncate">Magister Statistika ITS · ASML 2026/2027</div>
+        </div>
+      </div>
+      <nav class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap text-xs">
+        <a href="#latar" class="px-2.5 py-1.5 rounded-md border border-transparent hover:border-[var(--border)] hover:bg-[var(--card)] transition">1. Latar Belakang</a>
+        <a href="#data" class="px-2.5 py-1.5 rounded-md border border-transparent hover:border-[var(--border)] hover:bg-[var(--card)] transition">2. Data &amp; Audit</a>
+        <a href="#metode" class="px-2.5 py-1.5 rounded-md border border-transparent hover:border-[var(--border)] hover:bg-[var(--card)] transition">3. Metode &amp; Algoritma</a>
+        <a href="#simulator" class="px-2.5 py-1.5 rounded-md border border-transparent hover:border-[var(--border)] hover:bg-[var(--card)] transition">Simulator Live</a>
+        <a href="#hasil" class="px-2.5 py-1.5 rounded-md border border-transparent hover:border-[var(--border)] hover:bg-[var(--card)] transition">4. Hasil S1–S7</a>
+        <a href="#dashboard" class="px-2.5 py-1.5 rounded-md border border-transparent hover:border-[var(--border)] hover:bg-[var(--card)] transition">5. Dashboard</a>
+        <button id="theme-toggle" type="button" class="ml-1 px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] text-xs font-medium hover:opacity-80 transition">Mode Gelap</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-12">
+
+    <!-- HERO SECTION -->
+    <section class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 sm:p-8 space-y-6">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)] font-medium">Advanced Statistical Machine Learning</span>
+        <span class="px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]">PIHPS BI + Cuaca ERA5 (2018–2026)</span>
+        <span class="px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]">5 Komoditas × 9 Kota Jawa Timur</span>
+      </div>
+
+      <div class="space-y-3 max-w-4xl">
+        <h1 class="text-2xl sm:text-4xl font-bold tracking-tight leading-tight">
+          Sistem Peringatan Dini Lonjakan Harga Pangan Jawa Timur
+        </h1>
+        <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+          Integrasi <strong class="text-[var(--foreground)]">TimeMixer Berkovariat Volatilitas &amp; Cuaca</strong>, baseline <strong class="text-[var(--foreground)]">SVR (RBF)</strong>, dan inovasi <strong class="text-[var(--foreground)]">Asymmetric Multivariate Volatility-Weighted Adaptive Conformal Inference (Asym-VW-ACI)</strong> untuk mengubah prakiraan harga menjadi rentang risiko adaptif serta probabilitas lonjakan terkalibrasi bagi TPID, UMKM, dan masyarakat.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <a href="https://peringatan-dini-harga-pangan-jatim-jxaejcjcyytken4jqyrqtr.streamlit.app/" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-medium hover:opacity-90 transition">
+          Buka Dashboard Live (Streamlit Cloud) &rarr;
+        </a>
+        <a href="#metode"
+           class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-medium hover:bg-[var(--sidebar)] transition">
+          Pelajari Alur Matematis Asym-VW-ACI
+        </a>
+      </div>
+
+      <!-- 4 KPI STRIP -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4">
+          <div class="text-xs text-[var(--muted-foreground)]">Cakupan Lintas 5 Komoditas</div>
+          <div class="text-2xl font-bold tabular-nums mt-1 text-[var(--primary)]">90,1%–91,6%</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-1">Target 90% · lebar otomatis 14&times; adaptif</div>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4">
+          <div class="text-xs text-[var(--muted-foreground)]">Onset Recall Cabai Rawit</div>
+          <div class="text-2xl font-bold tabular-nums mt-1 text-[var(--success)]">95,5%–97,0%</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-1">vs 25,8%–27,3% pada alarm titik</div>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4">
+          <div class="text-xs text-[var(--muted-foreground)]">Waktu Antisipasi (Lead Time)</div>
+          <div class="text-2xl font-bold tabular-nums mt-1">3,61 minggu</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-1">100% deteksi (74/74 episode lonjakan)</div>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4">
+          <div class="text-xs text-[var(--muted-foreground)]">Efisiensi vs ACI Standar</div>
+          <div class="text-2xl font-bold tabular-nums mt-1">−11,0% s.d. −12,2%</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-1">Winkler turun 9,8%–11,7% (h = 1 mgg)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: LATAR BELAKANG -->
+    <section id="latar" class="space-y-5">
+      <div class="space-y-1">
+        <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Bagian 01 · Konteks &amp; Motivasi Riset</div>
+        <h2 class="text-xl sm:text-2xl font-bold">Mengapa Prakiraan Titik Saja Gagal Mencegah Dampak Lonjakan Harga?</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4">
+          <p class="text-sm leading-relaxed">
+            Di Provinsi Jawa Timur—sentra produksi hortikultura sekaligus simpul perdagangan kawasan timur Indonesia—rata-rata harga <strong>cabai rawit</strong> melonjak dari <strong>Rp23.803/kg (2018)</strong> menjadi <strong>Rp50.302/kg (2026)</strong>, dengan <strong>26,0%</strong> minggu uji tergolong lonjakan ekstrem (&gt;20% di atas median 8 minggu terakhir). Bawang merah pun meningkat dari Rp22.564/kg menjadi Rp37.109/kg (12,6% minggu lonjakan), sementara bahan pokok seperti minyak goreng, gula pasir, dan beras bergerak jauh lebih stabil tetapi rentan kejutan pasokan.
+          </p>
+          <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+            Sebagian besar penelitian harga pangan sebelumnya hanya mengeluarkan <em>satu angka prakiraan titik</em> (misalnya SVR atau LSTM) dan melaporkannya dengan RMSE/MAPE rata-rata. Padahal, dalam operasi peringatan dini, model titik memiliki empat kelemahan struktural yang langsung melatari rancangan inovasi kami:
+          </p>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+                  <th class="py-2 pr-3 font-semibold">Kelemahan Model Titik</th>
+                  <th class="py-2 pr-3 font-semibold">Dampak Operasional</th>
+                  <th class="py-2 font-semibold text-[var(--primary)]">Jawaban Inovasi Kami</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--border)]">
+                <tr>
+                  <td class="py-2.5 pr-3 font-medium">Hanya satu angka prakiraan</td>
+                  <td class="py-2.5 pr-3 text-[var(--muted-foreground)]">Tidak tahu seberapa besar peluang lonjakan</td>
+                  <td class="py-2.5 font-medium">Rentang Conformal + Skor Risiko <span class="math-eq">P&#770;<sub>conf</sub></span></td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-3 font-medium">Galat membesar saat pasar liar</td>
+                  <td class="py-2.5 pr-3 text-[var(--muted-foreground)]">Interval statis bocor (74,6%–78,8% di fase liar)</td>
+                  <td class="py-2.5 font-medium">Kernel RBF Volatilitas 4D + Elastisitas <span class="math-eq">&kappa;<sub>+</sub>, &kappa;<sub>&minus;</sub></span></td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-3 font-medium">Lonjakan miring kanan (<em>right-skewed</em>)</td>
+                  <td class="py-2.5 pr-3 text-[var(--muted-foreground)]">Interval simetris boros di sisi bawah, lambat di sisi atas</td>
+                  <td class="py-2.5 font-medium">Kuantil Asimetris &amp; Pembaruan Dua Ekor (<span class="math-eq">&alpha;<sub>t</sub><sup>+</sup>, &alpha;<sub>t</sub><sup>&minus;</sup></span>)</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-3 font-medium">Model buta rezim volatilitas &amp; hujan</td>
+                  <td class="py-2.5 pr-3 text-[var(--muted-foreground)]">Reaksi terlambat saat pancaroba/jelang Idul Fitri</td>
+                  <td class="py-2.5 font-medium">TimeMixer 10 Kanal (Volatilitas + Curah Hujan ERA5)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SVG CHART: EMPIRICAL HETEROSCEDASTICITY -->
+        <div class="lg:col-span-5 rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 flex flex-col justify-between space-y-4">
+          <div>
+            <div class="text-sm font-semibold">Bukti Empiris S3: Heteroskedastisitas Cabai Rawit</div>
+            <p class="text-xs text-[var(--muted-foreground)] mt-1">
+              Rata-rata besar perubahan mingguan |&Delta; log-harga| naik monoton <strong>+36,9%</strong> dari fase tenang (Q1) ke fase liar (Q5), dengan elastisitas sublinier <strong>0,284</strong> (&lt; 1) dan kemiringan positif <strong>+0,304</strong>.
+            </p>
+          </div>
+          <div class="w-full overflow-x-auto">
+            <svg viewBox="0 0 380 215" class="w-full h-auto" role="img" aria-label="Grafik heteroskedastisitas perubahan harga cabai rawit per kuintil volatilitas">
+              <!-- Grid lines -->
+              <line x1="42" y1="175" x2="365" y2="175" stroke="currentColor" stroke-opacity="0.25" stroke-width="1"/>
+              <line x1="42" y1="135" x2="365" y2="135" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="3,3"/>
+              <line x1="42" y1="95" x2="365" y2="95" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="3,3"/>
+              <line x1="42" y1="55" x2="365" y2="55" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="3,3"/>
+              <!-- Y labels -->
+              <text x="36" y="179" text-anchor="end" font-size="12" fill="currentColor" opacity="0.65">0%</text>
+              <text x="36" y="139" text-anchor="end" font-size="12" fill="currentColor" opacity="0.65">5%</text>
+              <text x="36" y="99" text-anchor="end" font-size="12" fill="currentColor" opacity="0.65">10%</text>
+              <text x="36" y="59" text-anchor="end" font-size="12" fill="currentColor" opacity="0.65">15%</text>
+              <!-- Bars: 10.3%, 11.0%, 11.9%, 12.5%, 14.1% (scale: 15% = 120px -> 8px per 1%) -->
+              <rect x="58"  y="92.6" width="42" height="82.4" rx="4" fill="var(--chart-1)" opacity="0.72"/>
+              <rect x="120" y="87.0" width="42" height="88.0" rx="4" fill="var(--chart-1)" opacity="0.78"/>
+              <rect x="182" y="79.8" width="42" height="95.2" rx="4" fill="var(--chart-1)" opacity="0.85"/>
+              <rect x="244" y="75.0" width="42" height="100.0" rx="4" fill="var(--chart-1)" opacity="0.92"/>
+              <rect x="306" y="62.2" width="42" height="112.8" rx="4" fill="var(--error)" opacity="0.90"/>
+              <!-- Value labels -->
+              <text x="79"  y="86" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">10,3%</text>
+              <text x="141" y="80" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">11,0%</text>
+              <text x="203" y="73" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">11,9%</text>
+              <text x="265" y="68" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">12,5%</text>
+              <text x="327" y="55" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">14,1%</text>
+              <!-- X labels -->
+              <text x="79"  y="196" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.8">Q1 Tenang</text>
+              <text x="141" y="196" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.8">Q2</text>
+              <text x="203" y="196" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.8">Q3</text>
+              <text x="265" y="196" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.8">Q4</text>
+              <text x="327" y="196" text-anchor="middle" font-size="12" font-weight="600" fill="var(--error)">Q5 Liar</text>
+            </svg>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 text-xs text-[var(--muted-foreground)]">
+            <strong class="text-[var(--foreground)]">Implikasi Matematis:</strong> Karena elastisitas = 0,284 (&lt; 1), membagi galat secara linier dengan volatilitas (<span class="math-eq">&kappa;=1</span>) akan membuat pita terlalu lebar. Oleh sebab itu, <span class="math-eq">&kappa;<sub>+</sub></span> dan <span class="math-eq">&kappa;<sub>&minus;</sub></span> diestimasi langsung dari data validasi.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: DATA & AUDIT -->
+    <section id="data" class="space-y-5">
+      <div class="space-y-1">
+        <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Bagian 02 · Data Panel, Cuaca ERA5 &amp; Zero Leakage</div>
+        <h2 class="text-xl sm:text-2xl font-bold">Integrasi PIHPS Nasional (5 Komoditas &times; 9 Kota) + Curah Hujan Historis</h2>
+      </div>
+
+      <!-- TEMPORAL SPLIT TIMELINE -->
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-sm font-semibold">Pembagian Temporal Ketat (Tanpa Pengacakan, Embargo 4 Minggu)</div>
+          <div class="text-xs text-[var(--muted-foreground)]">4.194 observasi panel · 29.367 baris cuaca harian ERA5 (100% cocok)</div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-2 text-xs">
+          <div class="md:col-span-5 rounded-lg border border-[var(--border)] bg-[var(--background)] p-3">
+            <div class="font-semibold text-[var(--primary)]">1. Periode Latih (Jan 2018 – Des 2022)</div>
+            <div class="text-[var(--muted-foreground)] mt-1">Melatih SVR, TimeMixer (Base &amp; Kovariat), serta statistik standardisasi fitur &amp; vektor volatilitas.</div>
+          </div>
+          <div class="md:col-span-1 rounded-lg border border-dashed border-[var(--warning)] bg-[var(--background)] p-3 flex flex-col justify-center items-center text-center">
+            <div class="font-bold text-[var(--warning)]">Embargo</div>
+            <div class="text-[var(--muted-foreground)]">4 mgg</div>
+          </div>
+          <div class="md:col-span-3 rounded-lg border border-[var(--border)] bg-[var(--background)] p-3">
+            <div class="font-semibold text-[var(--chart-2)]">2. Validasi (Jan 2023 – Jun 2024)</div>
+            <div class="text-[var(--muted-foreground)] mt-1">Grid SVR, <em>early stopping</em> TimeMixer, estimasi elastisitas <span class="math-eq">&kappa;<sub>+</sub>, &kappa;<sub>&minus;</sub></span>, kalibrasi awal.</div>
+          </div>
+          <div class="md:col-span-3 rounded-lg border border-[var(--success)] bg-[var(--background)] p-3">
+            <div class="font-semibold text-[var(--success)]">3. Uji Daring (Jul 2024 – Nov 2026)</div>
+            <div class="text-[var(--muted-foreground)] mt-1">Evaluasi <em>online</em> minggu demi minggu (1.125 obs. uji Cabai Rawit, target aktual tanpa imputasi).</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 COMMODITY AUDIT + 22 FEATURES -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-8 rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3">
+          <div class="text-sm font-semibold">Audit Transparan 5 Komoditas Pangan Jawa Timur</div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border-collapse tabular-nums">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-left text-[var(--muted-foreground)]">
+                  <th class="py-2 pr-3">Komoditas</th>
+                  <th class="py-2 pr-3">Kelengkapan PIHPS</th>
+                  <th class="py-2 pr-3 text-right">Median</th>
+                  <th class="py-2 pr-3 text-center">Ambang</th>
+                  <th class="py-2 pr-3 text-right">Skewness</th>
+                  <th class="py-2 text-right">Lonjakan Uji</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--border)]">
+                <tr>
+                  <td class="py-2.5 pr-3 font-semibold">Cabai Rawit <span class="text-[var(--muted-foreground)] font-normal">(Utama)</span></td>
+                  <td class="py-2.5 pr-3">
+                    <div class="flex items-center gap-2">
+                      <div class="w-20 h-2 rounded-full bg-[var(--border)] overflow-hidden"><div class="h-full bg-[var(--success)]" style="width:99.8%"></div></div>
+                      <span>99,8%</span>
+                    </div>
+                  </td>
+                  <td class="py-2.5 pr-3 text-right">Rp30.400/kg</td>
+                  <td class="py-2.5 pr-3 text-center font-medium">+20%</td>
+                  <td class="py-2.5 pr-3 text-right">+0,304</td>
+                  <td class="py-2.5 text-right font-semibold text-[var(--error)]">26,0%</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-3 font-semibold">Bawang Merah <span class="text-[var(--muted-foreground)] font-normal">(Hortikultura)</span></td>
+                  <td class="py-2.5 pr-3">
+                    <div class="flex items-center gap-2">
+                      <div class="w-20 h-2 rounded-full bg-[var(--border)] overflow-hidden"><div class="h-full bg-[var(--success)]" style="width:98.1%"></div></div>
+                      <span>98,1%</span>
+                    </div>
+                  </td>
+                  <td class="py-2.5 pr-3 text-right">Rp30.000/kg</td>
+                  <td class="py-2.5 pr-3 text-center font-medium">+20%</td>
+                  <td class="py-2.5 pr-3 text-right">+0,282</td>
+                  <td class="py-2.5 text-right font-semibold text-[var(--warning)]">12,6%</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-3 font-medium">Minyak Goreng <span class="text-[var(--muted-foreground)]">(Pokok)</span></td>
+                  <td class="py-2.5 pr-3">
+                    <div class="flex items-center gap-2">
+                      <div class="w-20 h-2 rounded-full bg-[var(--border)] overflow-hidden"><div class="h-full bg-[var(--warning)]" style="width:71.8%"></div></div>
+                      <span>71,8%</span>
+                    </div>
+                  </td>
+                  <td class="py-2.5 pr-3 text-right">Rp17.200/L</td>
+                  <td class="py-2.5 pr-3 text-center">+5%</td>
+                  <td class="py-2.5 pr-3 text-right">+6,558</td>
+                  <td class="py-2.5 text-right">6,4%</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-3 font-medium">Gula Pasir <span class="text-[var(--muted-foreground)]">(Pokok)</span></td>
+                  <td class="py-2.5 pr-3">
+                    <div class="flex items-center gap-2">
+                      <div class="w-20 h-2 rounded-full bg-[var(--border)] overflow-hidden"><div class="h-full bg-[var(--warning)]" style="width:60.9%"></div></div>
+                      <span>60,9%</span>
+                    </div>
+                  </td>
+                  <td class="py-2.5 pr-3 text-right">Rp14.050/kg</td>
+                  <td class="py-2.5 pr-3 text-center">+5%</td>
+                  <td class="py-2.5 pr-3 text-right">+0,885</td>
+                  <td class="py-2.5 text-right">2,9%</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-3 font-medium">Beras <span class="text-[var(--muted-foreground)]">(Sangat Stabil)</span></td>
+                  <td class="py-2.5 pr-3">
+                    <div class="flex items-center gap-2">
+                      <div class="w-20 h-2 rounded-full bg-[var(--border)] overflow-hidden"><div class="h-full bg-[var(--error)]" style="width:46.8%"></div></div>
+                      <span>46,8%</span>
+                    </div>
+                  </td>
+                  <td class="py-2.5 pr-3 text-right">Rp11.550/kg</td>
+                  <td class="py-2.5 pr-3 text-center">+5%</td>
+                  <td class="py-2.5 pr-3 text-right">&minus;0,476</td>
+                  <td class="py-2.5 text-right">1,0%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            <strong>Disiplin anti-kebocoran:</strong> Nilai hilang pada fitur historis hanya diisi dengan <em>causal forward fill</em>, sedangkan target uji <span class="math-eq">y<sub>t+h</sub></span> murni memakai observasi PIHPS nyata tanpa imputasi.
+          </p>
+        </div>
+
+        <div class="lg:col-span-4 rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3">
+          <div class="text-sm font-semibold">22 Fitur Kausal Bebas Skala</div>
+          <p class="text-xs text-[var(--muted-foreground)]">Satu model global melayani 9 wilayah sekaligus (Kota Surabaya, Malang, Kediri, Blitar, Madiun, Probolinggo, Kab. Jember, Banyuwangi, Sumenep):</p>
+          <ul class="space-y-2 text-xs">
+            <li class="p-2 rounded-lg bg-[var(--background)] border border-[var(--border)]"><strong>6 Momentum Log-Harga:</strong> lag 1, 2, 3, 4, 8, dan 12 minggu.</li>
+            <li class="p-2 rounded-lg bg-[var(--background)] border border-[var(--border)]"><strong>4 Status Volatilitas &amp; Musiman:</strong> <span class="math-eq">vol<sub>4</sub>, vol<sub>8</sub></span>, jarak median 8 mgg, deviasi musiman kausal.</li>
+            <li class="p-2 rounded-lg bg-[var(--background)] border border-[var(--border)]"><strong>3 Fitur Cuaca ERA5 (Baru):</strong> <span class="math-eq">log(1+hujan<sub>7h</sub>)</span>, <span class="math-eq">log(1+hujan<sub>28h</sub>)</span>, hari hujan lebat (&ge;20 mm).</li>
+            <li class="p-2 rounded-lg bg-[var(--background)] border border-[var(--border)]"><strong>5 Komoditas Pendamping &amp; Provinsi:</strong> gerak pasangan komoditas + rata-rata provinsi (1 &amp; 4 mgg).</li>
+            <li class="p-2 rounded-lg bg-[var(--background)] border border-[var(--border)]"><strong>4 Kalender &amp; Hari Raya:</strong> sin/cos minggu, jarak Idul Fitri [&minus;8, 8], indikator pra-Idul Fitri.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: METODE & BEDAH ALGORITMA -->
+    <section id="metode" class="space-y-6">
+      <div class="space-y-1">
+        <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Bagian 03 · Metodologi &amp; Bedah Algoritma Mendalam</div>
+        <h2 class="text-xl sm:text-2xl font-bold">Arsitektur Dua Lapis: Model Titik (SVR vs TimeMixer) + Inovasi Asym-VW-ACI</h2>
+        <p class="text-sm text-[var(--muted-foreground)]">
+          Sistem memisahkan secara tegas <strong>Lapis 1 (Prakiraan Titik)</strong> dan <strong>Lapis 2 (Kalibrasi Ketidakpastian Daring)</strong>. Pemisahan ini membuat metode inovasi bersifat <em>model-agnostic</em>—dapat dipasang di atas SVR maupun TimeMixer—dan memungkinkan pembaruan harian tanpa melatih ulang jaringan saraf.
+        </p>
+      </div>
+
+      <!-- 3A: TIMEMIXER vs SVR ARCHITECTURE -->
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base font-semibold">3.1. Lapis Prakiraan Titik: Baseline SVR (RBF) vs SOTA TimeMixer (ICLR 2024)</h3>
+          <span class="text-xs px-2.5 py-1 rounded-md bg-[var(--background)] border border-[var(--border)]">Target: <span class="math-eq">r<sub>t,h</sub> = log(y<sub>t+h</sub>) &minus; log(p<sub>t</sub>)</span></span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-4 space-y-2">
+            <div class="text-sm font-semibold">Baseline: Support Vector Regression (RBF)</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Dilatih terpisah per horizon (<span class="math-eq">h &isin; {1, 2, 4}</span>) pada 22 fitur terstandar. Meminimalkan fungsi kerugian <span class="math-eq">&epsilon;</span>-insensitive dengan penalti margin <span class="math-eq">C</span> dan kernel RBF <span class="math-eq">K(x, x') = exp(&minus;&gamma;&Vert;x &minus; x'&Vert;<sup>2</sup>)</span>. Hiperparameter <span class="math-eq">(C, &epsilon;, &gamma;)</span> disetel murni di periode validasi. Keunggulannya: sangat ringkas (3 hiperparameter) dan tahan <em>overfitting</em> pada panel mingguan berukuran menengah.
+            </p>
+          </div>
+          <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-4 space-y-2">
+            <div class="text-sm font-semibold text-[var(--primary)]">SOTA (&le;5 Th): TimeMixer Berkovariat (10 Kanal)</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Arsitektur MLP multiskala murni (Wang dkk., ICLR 2024) dengan jendela <span class="math-eq">L = 24</span> minggu yang disampel turun ke 3 skala (24, 12, 6 mgg). Setiap blok <em>Past-Decomposable-Mixing (PDM)</em> memecah deret menjadi <strong>musiman</strong> (dicampur <em>bottom-up</em> dari halus ke kasar) dan <strong>tren</strong> (dicampur <em>top-down</em> dari kasar ke halus), lalu memprediksi seluruh horizon <span class="math-eq">h=1..4</span> serentak. Diuji dalam 2 varian: <strong>Base (5 kanal)</strong> vs <strong>Kovariat Volatilitas &amp; Cuaca (10 kanal, 34.732 bobot)</strong>.
+            </p>
+          </div>
+        </div>
+
+        <!-- SVG ARCHITECTURE TIMEMIXER -->
+        <div class="w-full overflow-x-auto pt-1">
+          <svg viewBox="0 0 820 140" class="w-full min-w-[640px] h-auto" role="img" aria-label="Diagram arsitektur TimeMixer multiskala dengan kovariat volatilitas dan curah hujan">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" opacity="0.65"/>
+              </marker>
+            </defs>
+            <!-- Box 1 -->
+            <rect x="8" y="22" width="142" height="96" rx="10" fill="var(--background)" stroke="var(--border)" stroke-width="1.4"/>
+            <text x="79" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Input 10 Kanal</text>
+            <text x="79" y="65" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.75">Jendela L = 24 mgg</text>
+            <text x="79" y="83" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.75">Harga + Volatilitas</text>
+            <text x="79" y="101" text-anchor="middle" font-size="12" fill="var(--primary)">+ Hujan 7h &amp; 28h</text>
+            <line x1="150" y1="70" x2="182" y2="70" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5" marker-end="url(#arr)"/>
+
+            <!-- Box 2 -->
+            <rect x="186" y="22" width="142" height="96" rx="10" fill="var(--background)" stroke="var(--border)" stroke-width="1.4"/>
+            <text x="257" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">3 Skala Waktu</text>
+            <text x="257" y="67" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.75">Skala 1: T = 24 mgg</text>
+            <text x="257" y="85" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.75">Skala 2: T = 12 mgg</text>
+            <text x="257" y="103" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.75">Skala 3: T = 6 mgg</text>
+            <line x1="328" y1="70" x2="360" y2="70" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5" marker-end="url(#arr)"/>
+
+            <!-- Box 3 -->
+            <rect x="364" y="14" width="212" height="112" rx="10" fill="var(--background)" stroke="var(--primary)" stroke-width="1.8"/>
+            <text x="470" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">2&times; Blok PDM (d = 32)</text>
+            <rect x="380" y="48" width="180" height="30" rx="6" fill="var(--card)" stroke="var(--border)"/>
+            <text x="470" y="67" text-anchor="middle" font-size="12" fill="currentColor">Musiman: Bottom-Up (24 &rarr; 6)</text>
+            <rect x="380" y="86" width="180" height="30" rx="6" fill="var(--card)" stroke="var(--border)"/>
+            <text x="470" y="105" text-anchor="middle" font-size="12" fill="currentColor">Tren: Top-Down (6 &rarr; 24)</text>
+            <line x1="576" y1="70" x2="608" y2="70" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5" marker-end="url(#arr)"/>
+
+            <!-- Box 4 -->
+            <rect x="612" y="22" width="198" height="96" rx="10" fill="var(--background)" stroke="var(--success)" stroke-width="1.5"/>
+            <text x="711" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="var(--success)">Future Multipredictor</text>
+            <text x="711" y="67" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.8">Rata-rata 3 kepala skala</text>
+            <text x="711" y="85" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.8">&times; Ensemble 2 seed</text>
+            <text x="711" y="104" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">&rarr; Prakiraan h = 1, 2, 4</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 3B: 5 MATHEMATICAL PILLARS OF ASYM-VW-ACI -->
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-5">
+        <div class="space-y-1">
+          <h3 class="text-base font-semibold">3.2. Bedah Matematis 5 Langkah Inovasi: <span class="text-[var(--primary)]">Asym-VW-ACI + Skor Risiko Konformal</span></h3>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Setiap langkah di bawah dirancang secara kausal: residual minggu penerbitan <span class="math-eq">i</span> baru boleh masuk ke pustaka kalibrasi setelah realisasi aktualnya diketahui pada minggu <span class="math-eq">k<sub>i</sub> = i + h</span> (<em>delayed feedback</em>).
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Step 1 -->
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2.5">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold flex items-center justify-center">1</span>
+              <div class="text-sm font-semibold">Skor Nonkonformitas Asimetris Ternormalisasi</div>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)] text-center math-eq text-sm overflow-x-auto">
+              s<sub>i</sub><sup>+</sup> = (y<sub>i</sub> &minus; &ycirc;<sub>i</sub>) / (p<sub>i</sub> &middot; v<sub>i</sub><sup>&kappa;<sub>+</sub></sup>) &nbsp;&nbsp;,&nbsp;&nbsp; s<sub>i</sub><sup>&minus;</sup> = (&ycirc;<sub>i</sub> &minus; y<sub>i</sub>) / (p<sub>i</sub> &middot; v<sub>i</sub><sup>&kappa;<sub>&minus;</sub></sup>)
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              <strong>Intuisi:</strong> Galat naik (<em>under-prediction</em>) dan galat turun (<em>over-prediction</em>) dipisah. Elastisitas <span class="math-eq">&kappa;<sub>+</sub>, &kappa;<sub>&minus;</sub> &isin; [0, 1]</span> diestimasi murni pada periode validasi via regresi log-log. Pada cabai rawit SVR, ditemukan <span class="math-eq">&kappa;<sub>+</sub> = 0,460</span> vs <span class="math-eq">&kappa;<sub>&minus;</sub> = 0,050</span>—membuktikan lonjakan ke atas jauh lebih sensitif terhadap volatilitas!
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2.5">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold flex items-center justify-center">2</span>
+              <div class="text-sm font-semibold">Bobot Kernel Volatilitas 4D &amp; Peluruhan Waktu</div>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)] text-center math-eq text-sm overflow-x-auto">
+              w<sub>i</sub> = &rho;<sup>(t &minus; k<sub>i</sub>)</sup> &middot; exp(&minus;&Vert;<b>v</b><sub>i</sub> &minus; <b>v</b><sub>t</sub>&Vert;<sub>2</sub><sup>2</sup> / &tau;)
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              <strong>Intuisi:</strong> Residual masa lalu tidak diberi bobot sama rata. Minggu historis yang <em>lebih baru</em> (<span class="math-eq">&rho; = 0,985</span>) dan memiliki <em>kondisi pasar serupa</em> dalam ruang volatilitas 4D <span class="math-eq"><b>v</b><sub>t</sub> = [z<sub>vol4</sub>, z<sub>vol8</sub>, z<sub>musim</sub>, z<sub>r1</sub>]<sup>T</sup></span> mendapat bobot besar. Bandwidth <span class="math-eq">&tau; = 6,0</span> sepadan dengan jarak kuadrat ekspektasi 4D (<span class="math-eq">2d = 8</span>).
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2.5">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold flex items-center justify-center">3</span>
+              <div class="text-sm font-semibold">Konstruksi Rentang Asimetris Terkalibrasi</div>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)] text-center math-eq text-sm overflow-x-auto">
+              L&#770;<sub>t</sub> = max(&ycirc;<sub>t</sub> &minus; q&#770;<sub>t</sub><sup>&minus;</sup>&sigma;<sub>t</sub><sup>&minus;</sup>, 0,3p<sub>t</sub>) &nbsp;&nbsp;,&nbsp;&nbsp; U&#770;<sub>t</sub> = &ycirc;<sub>t</sub> + q&#770;<sub>t</sub><sup>+</sup>&sigma;<sub>t</sub><sup>+</sup>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              <strong>Intuisi:</strong> Kuantil berbobot <span class="math-eq">q&#770;<sub>t</sub><sup>+</sup></span> (taraf <span class="math-eq">1&minus;&alpha;<sub>t</sub><sup>+</sup></span>) dan <span class="math-eq">q&#770;<sub>t</sub><sup>&minus;</sup></span> (taraf <span class="math-eq">1&minus;&alpha;<sub>t</sub><sup>&minus;</sup></span>) dihitung terpisah dengan koreksi sampel hingga (+&infin; bermassa 1; Barber dkk., 2023). Ekor bawah dipangkas agar tidak boros, sementara ekor atas melebar cepat ketika volatilitas naik.
+            </p>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2.5">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold flex items-center justify-center">4</span>
+              <div class="text-sm font-semibold">Pembaruan Adaptif Dua Ekor (Dual-Tail ACI)</div>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)] text-center math-eq text-sm overflow-x-auto">
+              &alpha;<sub>t+1</sub><sup>+</sup> = &alpha;<sub>t</sub><sup>+</sup> + &gamma;(&alpha;/2 &minus; <b>1</b>{y<sub>i</sub> &gt; U&#770;<sub>i</sub>}) &nbsp;,&nbsp; &alpha;<sub>t+1</sub><sup>&minus;</sup> = &alpha;<sub>t</sub><sup>&minus;</sup> + &gamma;(&alpha;/2 &minus; <b>1</b>{y<sub>i</sub> &lt; L&#770;<sub>i</sub>})
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              <strong>Intuisi:</strong> Begitu harga aktual tembus di atas batas atas (<span class="math-eq">y<sub>i</sub> &gt; U&#770;<sub>i</sub></span>), <span class="math-eq">&alpha;<sub>t</sub><sup>+</sup></span> langsung mengecil sebesar <span class="math-eq">&gamma;(1&minus;&alpha;/2)</span> sehingga batas atas minggu depan otomatis melebar untuk memulihkan cakupan (Gibbs &amp; Cand&egrave;s, 2021)—tanpa harus melebar di sisi bawah!
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 5 full width -->
+        <div class="rounded-xl border border-[var(--primary)] bg-[var(--background)] p-4 space-y-2.5">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold flex items-center justify-center">5</span>
+            <div class="text-sm font-semibold">Skor Risiko Lonjakan Konformal (<span class="math-eq">P&#770;<sub>conf</sub></span>) &amp; Aturan Alarm 3 Tingkat</div>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+            <div class="lg:col-span-6 p-3 rounded-lg bg-[var(--card)] border border-[var(--border)] text-center math-eq text-sm overflow-x-auto">
+              P&#770;<sub>conf</sub>(Y<sub>t+h</sub> &gt; A<sub>t</sub>) = [ &Sigma;<sub>i</sub> w<sub>i</sub> &middot; <b>1</b>{&ycirc;<sub>t</sub> + s<sub>i</sub><sup>+</sup>&sigma;<sub>t</sub><sup>+</sup> &gt; A<sub>t</sub>} + 0,5 ] / [ &Sigma;<sub>i</sub> w<sub>i</sub> + 1 ]
+            </div>
+            <div class="lg:col-span-6 grid grid-cols-3 gap-2 text-xs text-center">
+              <div class="p-2.5 rounded-lg border border-[var(--success)] bg-[var(--card)]">
+                <div class="font-bold text-[var(--success)]">AMAN</div>
+                <div class="math-eq mt-0.5">U&#770;<sub>t</sub> &le; A<sub>t</sub></div>
+                <div class="text-[var(--muted-foreground)] mt-0.5">Belanja normal</div>
+              </div>
+              <div class="p-2.5 rounded-lg border border-[var(--warning)] bg-[var(--card)]">
+                <div class="font-bold text-[var(--warning)]">WASPADA</div>
+                <div class="math-eq mt-0.5">&ycirc;<sub>t</sub> &le; A<sub>t</sub> &lt; U&#770;<sub>t</sub></div>
+                <div class="text-[var(--muted-foreground)] mt-0.5">Siapkan cadangan</div>
+              </div>
+              <div class="p-2.5 rounded-lg border border-[var(--error)] bg-[var(--card)]">
+                <div class="font-bold text-[var(--error)]">SIAGA</div>
+                <div class="math-eq mt-0.5">&ycirc;<sub>t</sub> &gt; A<sub>t</sub></div>
+                <div class="text-[var(--muted-foreground)] mt-0.5">Intervensi / stok</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3C: INTERACTIVE ALGORITHM STEPPER -->
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-semibold">3.3. Panduan Interaktif Langkah-demi-Langkah Algoritma 1</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">Klik setiap baris algoritma (atau tombol Berikutnya) untuk memahami alur kerja nyata sistem dalam satu minggu penerbitan <span class="math-eq">t</span>.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btn-prev-step" class="px-3 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] text-xs font-medium hover:bg-[var(--sidebar)] transition">&larr; Sebelumnya</button>
+            <span id="step-counter" class="text-xs font-mono tabular-nums text-[var(--muted-foreground)]">1 / 7</span>
+            <button id="btn-next-step" class="px-3 py-1.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90 transition">Berikutnya &rarr;</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div id="algo-steps-list" class="lg:col-span-7 space-y-1.5 font-mono text-xs">
+            <!-- Populated by JS -->
+          </div>
+          <div class="lg:col-span-5 rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 flex flex-col justify-between space-y-3">
+            <div class="space-y-2">
+              <div id="step-detail-badge" class="inline-block px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">Langkah 1</div>
+              <h4 id="step-detail-title" class="text-sm font-bold"></h4>
+              <p id="step-detail-body" class="text-xs text-[var(--muted-foreground)] leading-relaxed"></p>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs">
+              <div class="font-semibold text-[var(--foreground)] mb-1">Contoh Numerik Nyata (Surabaya, Cabai Rawit):</div>
+              <div id="step-detail-example" class="text-[var(--muted-foreground)] leading-relaxed"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3D: LIVE INTERACTIVE SIMULATOR OF ASYM-VW-ACI -->
+      <div id="simulator" class="rounded-xl border border-[var(--primary)] bg-[var(--card)] p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Lab Interaktif · Coba Sendiri Cara Kerja Algoritma</div>
+            <h3 class="text-base font-bold mt-0.5">Simulator Visual Asym-VW-ACI vs ACI Simetris</h3>
+          </div>
+          <div id="sim-status-pill" class="px-3 py-1 rounded-full text-xs font-bold border">WASPADA</div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- Controls -->
+          <div class="lg:col-span-5 space-y-3.5 rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 text-xs">
+            <div class="space-y-1">
+              <div class="flex justify-between">
+                <label for="sl-vol" class="font-medium">Volatilitas Pasar 8 Mgg (<span class="math-eq">v<sub>t</sub></span>)</label>
+                <span id="val-vol" class="font-mono font-semibold tabular-nums">0,18 (Sedang)</span>
+              </div>
+              <input id="sl-vol" type="range" min="0.05" max="0.32" step="0.01" value="0.18" class="w-full accent-[var(--primary)]" />
+              <div class="flex justify-between text-[var(--muted-foreground)]"><span>0,05 (Tenang)</span><span>0,32 (Liar)</span></div>
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex justify-between">
+                <label for="sl-yhat" class="font-medium">Prakiraan Titik (<span class="math-eq">&ycirc;<sub>t</sub></span>)</label>
+                <span id="val-yhat" class="font-mono font-semibold tabular-nums">Rp48.000/kg</span>
+              </div>
+              <input id="sl-yhat" type="range" min="32000" max="66000" step="1000" value="48000" class="w-full accent-[var(--primary)]" />
+              <div class="flex justify-between text-[var(--muted-foreground)]"><span>Rp32rb</span><span>Ambang: Rp54rb</span><span>Rp66rb</span></div>
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex justify-between">
+                <label for="sl-kappa" class="font-medium">Elastisitas Ekor Atas (<span class="math-eq">&kappa;<sub>+</sub></span>)</label>
+                <span id="val-kappa" class="font-mono font-semibold tabular-nums">0,35 (Asimetris)</span>
+              </div>
+              <input id="sl-kappa" type="range" min="0.00" max="0.50" step="0.05" value="0.35" class="w-full accent-[var(--primary)]" />
+              <div class="flex justify-between text-[var(--muted-foreground)]"><span>0,00 (ACI datar)</span><span>0,50 (Sangat peka)</span></div>
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex justify-between">
+                <label for="sl-tau" class="font-medium">Bandwidth Kernel Volatilitas (<span class="math-eq">&tau;</span>)</label>
+                <span id="val-tau" class="font-mono font-semibold tabular-nums">6,0 (Optimal)</span>
+              </div>
+              <input id="sl-tau" type="range" min="0" max="3" step="1" value="2" class="w-full accent-[var(--primary)]" />
+              <div class="flex justify-between text-[var(--muted-foreground)]"><span>0,5</span><span>2,0</span><span>6,0</span><span>&infin;</span></div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-[var(--border)]">
+              <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                <div class="text-[var(--muted-foreground)]">Skor Risiko <span class="math-eq">P&#770;<sub>conf</sub></span></div>
+                <div id="sim-risk-val" class="text-lg font-bold tabular-nums mt-0.5">34%</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+                <div class="text-[var(--muted-foreground)]">Penghematan Lebar vs ACI</div>
+                <div id="sim-save-val" class="text-lg font-bold tabular-nums mt-0.5 text-[var(--success)]">&minus;11,4%</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Visual SVG output -->
+          <div class="lg:col-span-7 rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-3">
+            <div class="text-xs font-semibold flex flex-wrap justify-between gap-2">
+              <span>Perbandingan Pita Prakiraan 90% terhadap Ambang Lonjakan (Rp54.000/kg)</span>
+              <span class="text-[var(--muted-foreground)]">Median 8 mgg = Rp45.000/kg</span>
+            </div>
+            <div class="w-full overflow-x-auto">
+              <svg id="sim-svg" viewBox="0 0 540 220" class="w-full min-w-[440px] h-auto" role="img" aria-label="Simulator perbandingan pita ACI simetris dan Asym-VW-ACI"></svg>
+            </div>
+            <p id="sim-insight" class="text-xs text-[var(--muted-foreground)] leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: HASIL EKSPERIMEN S1-S7 -->
+    <section id="hasil" class="space-y-5">
+      <div class="space-y-1">
+        <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Bagian 04 · Bukti Empiris Lengkap (S1–S7)</div>
+        <h2 class="text-xl sm:text-2xl font-bold">Hasil Eksperimen Multi-Komoditas &amp; Kejujuran Batas Berlaku</h2>
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex items-center gap-2 overflow-x-auto whitespace-nowrap pb-1">
+        <button data-tab="t1" class="res-tab tab-btn-active px-3.5 py-2 rounded-lg border border-[var(--border)] text-xs font-medium transition">S1–S2: Titik &amp; Uji DM</button>
+        <button data-tab="t2" class="res-tab px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium transition">S3–S6: Ablasi &amp; Alarm</button>
+        <button data-tab="t3" class="res-tab px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium transition">Generalisasi 5 Komoditas</button>
+        <button data-tab="t4" class="res-tab px-3.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium transition">Studi Kasus &amp; Efisiensi</button>
+      </div>
+
+      <!-- TAB 1: POINT & DM -->
+      <div id="tab-t1" class="res-panel rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-7 overflow-x-auto">
+            <div class="text-sm font-semibold mb-2">Akurasi Prakiraan Titik Cabai Rawit (Periode Uji, Rp/kg)</div>
+            <table class="w-full text-xs border-collapse tabular-nums">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                  <th class="py-2 pr-2 text-left">Model / Uji DM</th>
+                  <th class="py-2 px-2 text-right">MAE h=1</th>
+                  <th class="py-2 px-2 text-right">MAE h=2</th>
+                  <th class="py-2 px-2 text-right">MAE h=4</th>
+                  <th class="py-2 px-2 text-right">MAPE h=1</th>
+                  <th class="py-2 pl-2 text-right">R&sup2; h=1</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--border)]">
+                <tr><td class="py-2 pr-2">Naive (minggu lalu)</td><td class="py-2 px-2 text-right">5.043</td><td class="py-2 px-2 text-right">7.807</td><td class="py-2 px-2 text-right">11.963</td><td class="py-2 px-2 text-right">11,92%</td><td class="py-2 pl-2 text-right">0,777</td></tr>
+                <tr><td class="py-2 pr-2">Seasonal Naive (52 mgg)</td><td class="py-2 px-2 text-right">16.934</td><td class="py-2 px-2 text-right">16.965</td><td class="py-2 px-2 text-right">16.851</td><td class="py-2 px-2 text-right">42,91%</td><td class="py-2 pl-2 text-right">&minus;0,955</td></tr>
+                <tr class="font-semibold text-[var(--primary)]"><td class="py-2 pr-2">SVR (RBF) — Baseline</td><td class="py-2 px-2 text-right">4.651</td><td class="py-2 px-2 text-right">7.204</td><td class="py-2 px-2 text-right">10.213</td><td class="py-2 px-2 text-right">10,70%</td><td class="py-2 pl-2 text-right">0,802</td></tr>
+                <tr><td class="py-2 pr-2">TimeMixer (Base, 5 kanal)</td><td class="py-2 px-2 text-right">5.213</td><td class="py-2 px-2 text-right">8.031</td><td class="py-2 px-2 text-right">12.124</td><td class="py-2 px-2 text-right">12,23%</td><td class="py-2 pl-2 text-right">0,774</td></tr>
+                <tr><td class="py-2 pr-2 font-medium">TimeMixer (Kov. 10 kanal)</td><td class="py-2 px-2 text-right">5.188</td><td class="py-2 px-2 text-right">7.909</td><td class="py-2 px-2 text-right">12.401</td><td class="py-2 px-2 text-right">12,30%</td><td class="py-2 pl-2 text-right">0,782</td></tr>
+                <tr class="text-[var(--muted-foreground)]"><td class="py-2 pr-2">DM: TimeMixer vs SVR</td><td class="py-2 px-2 text-right">6,23***</td><td class="py-2 px-2 text-right">3,56***</td><td class="py-2 px-2 text-right">5,24***</td><td class="py-2 px-2 text-right">&mdash;</td><td class="py-2 pl-2 text-right">&mdash;</td></tr>
+                <tr class="text-[var(--success)]"><td class="py-2 pr-2">DM Bawang Merah (Kov vs Base)</td><td class="py-2 px-2 text-right">&minus;2,34*</td><td class="py-2 px-2 text-right">&minus;2,82**</td><td class="py-2 px-2 text-right">&minus;6,13***</td><td class="py-2 px-2 text-right">&mdash;</td><td class="py-2 pl-2 text-right">&mdash;</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="lg:col-span-5 space-y-3 text-xs">
+            <div class="p-3.5 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1.5">
+              <div class="font-semibold text-sm">Temuan Kritis 1: SVR Unggul di Panel Menengah</div>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">
+                Pada data mingguan ~2.100 baris latih, SVR (3 hiperparameter) memiliki <em>inductive bias</em> regularisasi margin lebih kuat daripada TimeMixer (34.732 bobot), terbukti lewat uji Diebold–Mariano (<span class="math-eq">p &lt; 0,001</span>). Ini justru membuktikan pentingnya lapisan conformal yang <em>model-agnostic</em>.
+              </p>
+            </div>
+            <div class="p-3.5 rounded-lg border border-[var(--success)] bg-[var(--background)] space-y-1.5">
+              <div class="font-semibold text-sm text-[var(--success)]">Temuan Kritis 2: Kovariat Volatilitas &amp; Cuaca ERA5 Bekerja</div>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">
+                Penambahan kovariat volatilitas + curah hujan historis ERA5 menurunkan MAE TimeMixer pada <strong>seluruh 5 komoditas</strong> di h=1 dan signifikan sangat kuat pada Bawang Merah di seluruh horizon (<span class="math-eq">h=4</span>: MAE turun Rp734/kg, <span class="math-eq">DM = &minus;6,13, p &lt; 0,001</span>), serta mengangkat <span class="math-eq">R<sup>2</sup></span> SVR h=4 Cabai Rawit dari 0,190 menjadi 0,221.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: ABLATION & ALARM -->
+      <div id="tab-t2" class="res-panel hidden rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-5">
+        <div class="overflow-x-auto">
+          <div class="text-sm font-semibold mb-2">Ablasi Berjenjang 4 Metode Conformal di Atas SVR &amp; TimeMixer (Cabai Rawit, h = 1, Target 90%)</div>
+          <table class="w-full text-xs border-collapse tabular-nums">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 pr-2 text-left">Model + Metode</th>
+                <th class="py-2 px-2 text-right">Cakupan</th>
+                <th class="py-2 px-2 text-right">Cak. Liar</th>
+                <th class="py-2 px-2 text-right">Lebar Tot.</th>
+                <th class="py-2 px-2 text-center">Ekor + / &minus;</th>
+                <th class="py-2 px-2 text-right">Winkler</th>
+                <th class="py-2 px-2 text-right">Onset Recall</th>
+                <th class="py-2 pl-2 text-right">Lead Time</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]">
+              <tr><td class="py-2 pr-2">SVR + Alarm Titik</td><td class="py-2 px-2 text-right">&mdash;</td><td class="py-2 px-2 text-right">&mdash;</td><td class="py-2 px-2 text-right">&mdash;</td><td class="py-2 px-2 text-center">&mdash;</td><td class="py-2 px-2 text-right">&mdash;</td><td class="py-2 px-2 text-right text-[var(--error)]">25,8%</td><td class="py-2 pl-2 text-right">0,53 mgg</td></tr>
+              <tr><td class="py-2 pr-2">SVR + Split Conformal</td><td class="py-2 px-2 text-right text-[var(--error)]">83,2%</td><td class="py-2 px-2 text-right text-[var(--error)]">78,8%</td><td class="py-2 px-2 text-right">0,441</td><td class="py-2 px-2 text-center">0,22 / 0,22</td><td class="py-2 px-2 text-right">0,799</td><td class="py-2 px-2 text-right">84,8%</td><td class="py-2 pl-2 text-right">3,39 mgg</td></tr>
+              <tr><td class="py-2 pr-2">SVR + ACI Standar</td><td class="py-2 px-2 text-right">90,4%</td><td class="py-2 px-2 text-right">88,1%</td><td class="py-2 px-2 text-right">0,654</td><td class="py-2 px-2 text-center">0,33 / 0,32</td><td class="py-2 px-2 text-right">0,811</td><td class="py-2 px-2 text-right">92,4%</td><td class="py-2 pl-2 text-right">3,51 mgg</td></tr>
+              <tr><td class="py-2 pr-2">SVR + VW-ACI (Simetris)</td><td class="py-2 px-2 text-right">91,1%</td><td class="py-2 px-2 text-right">96,0%</td><td class="py-2 px-2 text-right font-semibold">0,526</td><td class="py-2 px-2 text-center">0,26 / 0,26</td><td class="py-2 px-2 text-right font-semibold">0,665</td><td class="py-2 px-2 text-right">90,9%</td><td class="py-2 pl-2 text-right">3,37 mgg</td></tr>
+              <tr class="font-semibold bg-[var(--background)]"><td class="py-2 pr-2 text-[var(--primary)]">SVR + Asym-VW-ACI (Usulan)</td><td class="py-2 px-2 text-right text-[var(--success)]">90,7%</td><td class="py-2 px-2 text-right text-[var(--success)]">95,2%</td><td class="py-2 px-2 text-right">0,574</td><td class="py-2 px-2 text-center text-[var(--primary)]">0,35 / 0,22</td><td class="py-2 px-2 text-right">0,716</td><td class="py-2 px-2 text-right text-[var(--success)]">97,0%</td><td class="py-2 pl-2 text-right text-[var(--success)]">3,61 mgg</td></tr>
+              <tr><td class="py-2 pr-2">TimeMixer + Alarm Titik</td><td class="py-2 px-2 text-right">&mdash;</td><td class="py-2 px-2 text-right">&mdash;</td><td class="py-2 px-2 text-right">&mdash;</td><td class="py-2 px-2 text-center">&mdash;</td><td class="py-2 px-2 text-right">&mdash;</td><td class="py-2 px-2 text-right text-[var(--error)]">27,3%</td><td class="py-2 pl-2 text-right">0,78 mgg</td></tr>
+              <tr><td class="py-2 pr-2">TimeMixer + Split Conformal</td><td class="py-2 px-2 text-right text-[var(--error)]">78,0%</td><td class="py-2 px-2 text-right text-[var(--error)]">74,6%</td><td class="py-2 px-2 text-right">0,434</td><td class="py-2 px-2 text-center">0,22 / 0,22</td><td class="py-2 px-2 text-right">0,843</td><td class="py-2 px-2 text-right">81,8%</td><td class="py-2 pl-2 text-right">3,08 mgg</td></tr>
+              <tr><td class="py-2 pr-2">TimeMixer + ACI Standar</td><td class="py-2 px-2 text-right">89,9%</td><td class="py-2 px-2 text-right">89,4%</td><td class="py-2 px-2 text-right">0,664</td><td class="py-2 px-2 text-center">0,34 / 0,33</td><td class="py-2 px-2 text-right">0,794</td><td class="py-2 px-2 text-right">89,4%</td><td class="py-2 pl-2 text-right">3,54 mgg</td></tr>
+              <tr><td class="py-2 pr-2">TimeMixer + VW-ACI (Simetris)</td><td class="py-2 px-2 text-right">90,0%</td><td class="py-2 px-2 text-right">95,0%</td><td class="py-2 px-2 text-right font-semibold">0,560</td><td class="py-2 px-2 text-center">0,28 / 0,28</td><td class="py-2 px-2 text-right font-semibold">0,703</td><td class="py-2 px-2 text-right">93,9%</td><td class="py-2 pl-2 text-right">3,45 mgg</td></tr>
+              <tr class="font-semibold bg-[var(--background)]"><td class="py-2 pr-2 text-[var(--primary)]">TimeMixer + Asym-VW-ACI (Usulan)</td><td class="py-2 px-2 text-right text-[var(--success)]">90,3%</td><td class="py-2 px-2 text-right text-[var(--success)]">95,2%</td><td class="py-2 px-2 text-right">0,591</td><td class="py-2 px-2 text-center text-[var(--primary)]">0,35 / 0,24</td><td class="py-2 px-2 text-right">0,716</td><td class="py-2 px-2 text-right text-[var(--success)]">95,5%</td><td class="py-2 pl-2 text-right text-[var(--success)]">3,61 mgg</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="p-3.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+            <div class="font-semibold mb-1">Ablasi Bandwidth Kernel (<span class="math-eq">&tau;</span>)</div>
+            <p class="text-[var(--muted-foreground)]"><span class="math-eq">&tau; = 0,5</span> terlalu sempit (Winkler meledak ke 1,82–2,18). <span class="math-eq">&tau; = 6,0</span> menjadi titik optimal (Winkler 0,716 di kedua model; cakupan liar 95,2% vs 92,9%–94,4% tanpa kernel).</p>
+          </div>
+          <div class="p-3.5 rounded-lg border border-[var(--warning)] bg-[var(--background)]">
+            <div class="font-semibold text-[var(--warning)] mb-1">Kejujuran Batas Berlaku Lintas Horizon</div>
+            <p class="text-[var(--muted-foreground)]">Keunggulan efisiensi rentang Asym-VW-ACI terkuat di <strong>h = 1 minggu</strong> dan SVR <strong>h = 2 minggu</strong> (Winkler 1,075 vs 1,104; onset 100%), lalu melemah di <strong>h = 4 minggu</strong> ketika <span class="math-eq">&kappa; &rarr; 0</span> dan korelasi volatilitas jangka pendek memudar.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: 5 COMMODITIES -->
+      <div id="tab-t3" class="res-panel hidden rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4">
+        <div class="text-sm font-semibold">Generalisasi TimeMixer + Asym-VW-ACI Lintas 5 Komoditas Pangan (h = 1, Target 90%)</div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-7 overflow-x-auto">
+            <table class="w-full text-xs border-collapse tabular-nums">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                  <th class="py-2 pr-2 text-left">Komoditas</th>
+                  <th class="py-2 px-2 text-right">Cak. ACI</th>
+                  <th class="py-2 px-2 text-right text-[var(--primary)]">Cak. Asym</th>
+                  <th class="py-2 px-2 text-right">Lebar Asym</th>
+                  <th class="py-2 px-2 text-right">Winkler</th>
+                  <th class="py-2 pl-2 text-right">Onset (ACI &rarr; Asym)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--border)]">
+                <tr><td class="py-2 pr-2 font-semibold">Cabai Rawit (+20%)</td><td class="py-2 px-2 text-right">89,9%</td><td class="py-2 px-2 text-right font-semibold text-[var(--success)]">90,3%</td><td class="py-2 px-2 text-right">59,1%</td><td class="py-2 px-2 text-right">0,716</td><td class="py-2 pl-2 text-right">89,4% &rarr; <strong>95,5%</strong></td></tr>
+                <tr><td class="py-2 pr-2 font-semibold">Bawang Merah (+20%)</td><td class="py-2 px-2 text-right">91,6%</td><td class="py-2 px-2 text-right font-semibold text-[var(--success)]">91,6%</td><td class="py-2 px-2 text-right">30,3%</td><td class="py-2 px-2 text-right">0,412</td><td class="py-2 pl-2 text-right">78,3% &rarr; <strong>80,4%</strong></td></tr>
+                <tr><td class="py-2 pr-2 font-medium">Minyak Goreng (+5%)</td><td class="py-2 px-2 text-right">89,7%</td><td class="py-2 px-2 text-right font-semibold text-[var(--success)]">90,3%</td><td class="py-2 px-2 text-right">5,3%</td><td class="py-2 px-2 text-right">0,071</td><td class="py-2 pl-2 text-right">44,4% &rarr; <strong>55,6%</strong></td></tr>
+                <tr><td class="py-2 pr-2 font-medium">Gula Pasir (+5%)</td><td class="py-2 px-2 text-right">90,7%</td><td class="py-2 px-2 text-right font-semibold text-[var(--success)]">90,3%</td><td class="py-2 px-2 text-right">4,1%</td><td class="py-2 px-2 text-right">0,055</td><td class="py-2 pl-2 text-right">37,5% &rarr; <strong>75,0%</strong></td></tr>
+                <tr><td class="py-2 pr-2 font-medium">Beras (+5%)</td><td class="py-2 px-2 text-right">88,7%</td><td class="py-2 px-2 text-right font-semibold text-[var(--success)]">90,1%</td><td class="py-2 px-2 text-right">4,4%</td><td class="py-2 px-2 text-right">0,068</td><td class="py-2 pl-2 text-right">50,0% &rarr; 50,0%*</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="lg:col-span-5 rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2.5 text-xs">
+            <div class="font-semibold text-sm">Adaptasi Skala Otomatis 14&times;</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              Tanpa mengganti satu pun hiperparameter inti (<span class="math-eq">&gamma;=0,03, &tau;=6,0, &rho;=0,985</span>), Asym-VW-ACI menjaga cakupan super presisi (<strong>90,1%–91,6%</strong>) di semua komoditas sekaligus otomatis menyusutkan lebar rentang dari <strong>59,1%</strong> pada cabai rawit ke <strong>4,1%–4,4%</strong> pada gula pasir dan beras.
+            </p>
+            <p class="text-[var(--muted-foreground)]">*Beras hanya memiliki 4 lonjakan &gt;5% di periode uji (prevalensi 1,0%).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: CASE STUDY & EFFICIENCY -->
+      <div id="tab-t4" class="res-panel hidden rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2.5">
+            <div class="text-sm font-semibold">Studi Kasus Nyata: Lonjakan Idul Fitri 2026</div>
+            <div class="text-[var(--muted-foreground)]">Jendela 26 Jan – 13 Apr 2026 (108 wilayah-minggu · 39 lonjakan · 10 onset baru)</div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--success)]">
+                <div class="text-[var(--muted-foreground)]">Asym-VW-ACI</div>
+                <div class="text-base font-bold text-[var(--success)]">38/39 (97,4%)</div>
+                <div class="text-[var(--muted-foreground)]">Onset: <strong>9/10 (90%)</strong></div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--error)]">
+                <div class="text-[var(--muted-foreground)]">Alarm Titik</div>
+                <div class="text-base font-bold text-[var(--error)]">28/39 (71,8%)</div>
+                <div class="text-[var(--muted-foreground)]">Onset: <strong>0/10 (0%)</strong></div>
+              </div>
+            </div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              Pada pekan <strong>2 Feb 2026</strong> saat 6 kota serentak mulai melonjak, alarm Asym-VW-ACI yang terbit seminggu sebelumnya sudah menyala di <strong>7 kota</strong>, sedangkan alarm titik <strong>0 kota</strong>. Catatan jujur: pascapuncak (9–30 Mar), alarm masih bertahan sehingga laju <em>false alarm</em> jendela ini 49,3%—sehingga pencabutan intervensi perlu dipadukan dengan tren harian &amp; skor <span class="math-eq">P&#770;<sub>conf</sub></span>.
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2.5">
+            <div class="text-sm font-semibold">Efisiensi Komputasi &amp; Siap Real-Time Tanpa GPU</div>
+            <div class="overflow-x-auto">
+              <table class="w-full border-collapse tabular-nums">
+                <thead>
+                  <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                    <th class="py-1.5 text-left">Komponen</th>
+                    <th class="py-1.5 text-right">Latih / Komoditas</th>
+                    <th class="py-1.5 text-right">Inferensi Live</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[var(--border)]">
+                  <tr><td class="py-2">SVR (RBF, 3 horizon)</td><td class="py-2 text-right">5,54 detik</td><td class="py-2 text-right">&lt; 0,05 detik</td></tr>
+                  <tr><td class="py-2">TimeMixer (34.732 bobot &times; 2 seed)</td><td class="py-2 text-right">18,42 detik</td><td class="py-2 text-right">0,22 detik (NumPy)</td></tr>
+                  <tr><td class="py-2 font-semibold text-[var(--primary)]">Pemindaian 45 Pasangan (5&times;9)</td><td class="py-2 text-right">Frozen bundle</td><td class="py-2 text-right font-semibold text-[var(--success)]">&lt; 2 detik (CPU)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              Inferensi maju TimeMixer diimplementasikan dalam <strong>NumPy/SciPy murni</strong> (identik dengan PyTorch hingga selisih <span class="math-eq">4,6 &times; 10<sup>&minus;8</sup></span>), sehingga aplikasi berjalan ringan di Streamlit Community Cloud gratis tanpa memerlukan GPU maupun pustaka PyTorch.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: INTRODUCING THE DASHBOARD & REAL-TIME ARCHITECTURE -->
+    <section id="dashboard" class="space-y-5">
+      <div class="space-y-1">
+        <div class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Bagian 05 · Produk Nyata untuk Masyarakat, UMKM &amp; TPID</div>
+        <h2 class="text-xl sm:text-2xl font-bold">Memperkenalkan Dashboard Interaktif &amp; Arsitektur Alarm Real-Time</h2>
+      </div>
+
+      <!-- 5 Pages Showcase -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-1.5">
+          <div class="font-bold text-[var(--primary)]">01 · Peringatan Dini</div>
+          <p class="text-[var(--muted-foreground)]">Ringkasan lintas 5 komoditas, peta risiko Jawa Timur (PyDeck), grafik rentang vs ambang, saran bahasa awam (warga/UMKM/TPID), dan kalkulator cadangan biaya UMKM.</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-1.5">
+          <div class="font-bold text-[var(--primary)]">02 · Simulasi &amp; Real-Time</div>
+          <p class="text-[var(--muted-foreground)]">Input harga pasar hari ini &amp; curah hujan 7 hari &rarr; inferensi instan 1–4 minggu tanpa latih ulang, konektor live Open-Meteo 7 hari, dan JSON payload Telegram/WhatsApp.</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-1.5">
+          <div class="font-bold text-[var(--primary)]">03 · Dinamika &amp; Pita</div>
+          <p class="text-[var(--muted-foreground)]">Grafik interaktif dengan <em>zoom</em> perbandingan pita Split/ACI/VW-ACI/Asym-VW-ACI, cakupan bergulir 13 minggu, bukti heteroskedastisitas, dan indeks musiman.</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-1.5">
+          <div class="font-bold text-[var(--primary)]">04 · Evaluasi ASML S2</div>
+          <p class="text-[var(--muted-foreground)]">Panel lengkap akademis S1–S7: tabel generalisasi 5 komoditas, cakupan per regime, uji Diebold–Mariano, <em>lead time</em>, ablasi <span class="math-eq">&tau;</span>, dan tombol unduh CSV metrik.</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-1.5">
+          <div class="font-bold text-[var(--primary)]">05 · Alur &amp; Metodologi</div>
+          <p class="text-[var(--muted-foreground)]">Diagram alur sistem end-to-end, 5 persamaan matematis LaTeX, transparansi data hilang, posisi kebaruan ilmiah, dan referensi inti.</p>
+        </div>
+      </div>
+
+      <!-- Audience Impact + Live CTA -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-1.5">
+          <div class="text-sm font-semibold">Untuk Rumah Tangga &amp; Masyarakat</div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">Menyajikan status <strong>Aman / Waspada / Siaga</strong> dalam bahasa sederhana beserta kisaran rupiah dan saran substitusi bahan agar tidak terjebak <em>panic buying</em>.</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-1.5">
+          <div class="text-sm font-semibold">Untuk Pelaku UMKM Kuliner</div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">Dilengkapi <strong>Kalkulator Dampak Biaya</strong> (kg atau liter/minggu) yang langsung menghitung selisih dana cadangan antara harga kini dan skenario batas atas.</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-1.5">
+          <div class="text-sm font-semibold">Untuk TPID &amp; Pemerintah Daerah</div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">Memberikan waktu antisipasi rata-rata <strong>3,6 minggu</strong> lebih awal melalui peta prioritas 9 kota dan bot alarm terjadwal (<code class="font-mono">03_realtime_alarm_job.py</code>) ke Telegram/Webhook.</p>
+        </div>
+      </div>
+
+      <!-- Final Callout Banner -->
+      <div class="rounded-2xl border border-[var(--primary)] bg-[var(--card)] p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="text-base font-bold">Jelajahi Aplikasi Langsung di Browser</div>
+          <p class="text-xs text-[var(--muted-foreground)]">Tersedia secara publik di Streamlit Community Cloud — lengkap dengan 5 komoditas, simulasi curah hujan, dan konektor Open-Meteo aktif.</p>
+        </div>
+        <a href="https://peringatan-dini-harga-pangan-jatim-jxaejcjcyytken4jqyrqtr.streamlit.app/" target="_blank" rel="noopener noreferrer"
+           class="shrink-0 px-5 py-2.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold hover:opacity-90 transition">
+          Buka Aplikasi Live &rarr;
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-[var(--border)] py-6 mt-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+      <span>Proyek Akhir Advanced Statistical Machine Learning · Prodi Magister Statistika, FSAD, ITS</span>
+      <span>Sumber data: PIHPS Nasional Bank Indonesia &amp; Open-Meteo ERA5 (2018–2026)</span>
+    </div>
+  </footer>
+
+  <script>
+    // ================================================================
+    // 1. INTERACTIVE ALGORITHM 1 STEPPER
+    // ================================================================
+    const ALGO_STEPS = [
+      {
+        code: "1  Perbarui alpha_r+, alpha_r- pada wilayah r yang punya realisasi baru k_i = t",
+        title: "Pembaruan Adaptif Dua Ekor (Delayed Feedback)",
+        body: "Ketika harga aktual y_i dari prakiraan h minggu lalu akhirnya teramati, sistem mengecek apakah y_i melampaui batas atas U_i atau jatuh di bawah batas bawah L_i. Jika melampaui U_i, alpha_r+ diperkecil sebesar gamma*(1 - alpha/2) agar batas atas minggu ini lebih waspada.",
+        example: "Minggu lalu harga aktual Cabai Rawit Surabaya menembus batas atas -> alpha_r+ turun dari 0,050 ke 0,0215 sehingga taraf kuantil atas naik dari 95,0% ke 97,85%."
+      },
+      {
+        code: "2  Bentuk pustaka kalibrasi L = {i : t - 52 < k_i <= t, y_i aktual ada}",
+        title: "Pustaka Residual Kausal Bergulir 52 Minggu",
+        body: "Hanya residual dari minggu-minggu yang realisasinya sudah benar-benar terjadi dalam 52 minggu terakhir yang boleh dipakai (zero leakage). Khusus bahan pokok yang datanya jarang (Beras/Gula), jika anggota L < 15 maka jendela otomatis diperluas mundur secara kausal.",
+        example: "Pada Cabai Rawit (9 kota x 52 minggu), pustaka aktif memuat sekitar 460 residual teramati terbaru lintas wilayah Jawa Timur."
+      },
+      {
+        code: "3  Susun vektor volatilitas 4D terstandar z_t = [vol4, vol8, dev_musim, r1]",
+        title: "Identifikasi Rezim Pasar Saat Ini",
+        body: "Kondisi pasar minggu t diringkas menjadi 4 angka kausal yang sudah distandardisasi memakai rata-rata dan simpangan baku periode latih (2018-2022) saja agar skalanya setara.",
+        example: "Menjelang Idul Fitri, vol4 = 0,24 (+1,4 SD), dev_musim = +0,31 (+1,2 SD), dan r1 = +0,18 (+1,1 SD) menandai pasar masuk fase liar."
+      },
+      {
+        code: "4  Hitung bobot w_i = rho^(t - k_i) * exp(-||z_i - z_t||^2 / tau)",
+        title: "Pembobotan Kernel RBF Volatilitas & Kebaruan",
+        body: "Setiap residual historis i dalam pustaka diberi bobot gabungan: peluruhan waktu (rho = 0,985) dikali kernel RBF atas jarak kuadrat vektor volatilitas 4D (tau = 6,0). Residual dari minggu yang sama-sama liar dan baru mendapat bobot tertinggi.",
+        example: "Minggu tenang 40 pekan lalu mendapat bobot w_i ~ 0,04, sedangkan minggu bergejolak 3 pekan lalu mendapat bobot w_i ~ 0,88 (22x lebih berpengaruh)."
+      },
+      {
+        code: "5  Hitung kuantil berbobot terpisah q_hat+ dan q_hat- (koreksi +inf massa 1)",
+        title: "Kuantil Asimetris Sampel Hingga",
+        body: "Skor atas s_i+ dan skor bawah s_i- diurutkan terpisah lalu diambil kuantil berbobotnya pada taraf (1 - alpha_r+) dan (1 - alpha_r-). Penambahan massa 1 di +infinity menjamin cakupan sampel hingga yang konservatif sesuai Barber dkk. (2023).",
+        example: "Diperoleh q_hat+ = 0,58 untuk ekor atas dan q_hat- = 0,27 untuk ekor bawah — mencerminkan risiko kenaikan yang jauh lebih tajam daripada penurunan."
+      },
+      {
+        code: "6  Susun [L_hat, U_hat] dengan skala p_t * v_t^kappa dan hitung P_conf",
+        title: "Konstruksi Rentang Rupiah & Probabilitas Risiko Konformal",
+        body: "Kuantil dinormalisasi balik ke rupiah menggunakan skala elastisitas terpisah sigma_t+ = p_t * v_t^(kappa+) dan sigma_t- = p_t * v_t^(kappa-). Distribusi simulasi y_hat + s_i+ * sigma_t+ dibandingkan terhadap ambang A_t untuk menghasilkan skor probabilitas risiko P_conf.",
+        example: "Dengan y_hat = Rp51.200 dan A_t = Rp54.000, terbentuk rentang [Rp41.500, Rp63.400] dengan skor risiko lonjakan konformal P_conf = 38%."
+      },
+      {
+        code: "7  Status: Siaga (y_hat > A_t) | Waspada (U_hat > A_t) | Aman (selainnya)",
+        title: "Keputusan Alarm 3 Tingkat untuk Publik, UMKM & TPID",
+        body: "Batas atas U_hat yang melewati ambang memicu status Waspada lebih dini sebelum harga benar-benar meledak; apabila prakiraan utama y_hat ikut melampaui ambang, status naik menjadi Siaga untuk tindakan operasi pasar / pengamanan stok segera.",
+        example: "Karena y_hat (Rp51.200) <= A_t (Rp54.000) < U_hat (Rp63.400), status ditetapkan WASPADA — memberi waktu antisipasi 2-3 minggu sebelum puncak lonjakan."
+      }
+    ];
+
+    let curStep = 0;
+    const listEl = document.getElementById("algo-steps-list");
+
+    function renderStepper() {
+      listEl.innerHTML = "";
+      ALGO_STEPS.forEach((st, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "w-full text-left px-3 py-2 rounded-lg border transition " +
+          (idx === curStep ? "step-active font-semibold" : "border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]");
+        btn.textContent = st.code;
+        btn.addEventListener("click", () => { curStep = idx; renderStepper(); });
+        listEl.appendChild(btn);
+      });
+      const s = ALGO_STEPS[curStep];
+      document.getElementById("step-counter").textContent = `${curStep + 1} / ${ALGO_STEPS.length}`;
+      document.getElementById("step-detail-badge").textContent = `Langkah ${curStep + 1}`;
+      document.getElementById("step-detail-title").textContent = s.title;
+      document.getElementById("step-detail-body").textContent = s.body;
+      document.getElementById("step-detail-example").textContent = s.example;
+    }
+
+    document.getElementById("btn-prev-step").addEventListener("click", () => {
+      curStep = (curStep - 1 + ALGO_STEPS.length) % ALGO_STEPS.length;
+      renderStepper();
+    });
+    document.getElementById("btn-next-step").addEventListener("click", () => {
+      curStep = (curStep + 1) % ALGO_STEPS.length;
+      renderStepper();
+    });
+    renderStepper();
+
+    // ================================================================
+    // 2. LIVE INTERACTIVE ASYM-VW-ACI SIMULATOR
+    // ================================================================
+    const TAU_OPTIONS = [0.5, 2.0, 6.0, 999];
+    const TAU_LABELS = ["0,5 (Terlalu sempit)", "2,0 (Agak sempit)", "6,0 (Optimal)", "∞ (Tanpa kernel)"];
+    const AMBANG = 54000;
+    const P_NOW = 46000;
+
+    function fmtRp(v) {
+      return "Rp" + Math.round(v).toLocaleString("id-ID");
+    }
+
+    function updateSimulator() {
+      const vol = parseFloat(document.getElementById("sl-vol").value);
+      const yhat = parseFloat(document.getElementById("sl-yhat").value);
+      const kappaHi = parseFloat(document.getElementById("sl-kappa").value);
+      const tauIdx = parseInt(document.getElementById("sl-tau").value, 10);
+      const tau = TAU_OPTIONS[tauIdx];
+
+      const regTxt = vol <= 0.11 ? "Tenang" : (vol <= 0.21 ? "Sedang" : "Liar");
+      document.getElementById("val-vol").textContent = `${vol.toFixed(2).replace(".", ",")} (${regTxt})`;
+      document.getElementById("val-yhat").textContent = `${fmtRp(yhat)}/kg`;
+      document.getElementById("val-kappa").textContent = `${kappaHi.toFixed(2).replace(".", ",")} (${kappaHi === 0 ? "Datar" : "Asimetris"})`;
+      document.getElementById("val-tau").textContent = TAU_LABELS[tauIdx];
+
+      // Model illustrative behavior grounded in real empirical Cabai Rawit parameters
+      const aciHalf = 0.332 * P_NOW; // ~66.4% total relative width
+      const aciLo = Math.max(yhat - aciHalf, 14000);
+      const aciHi = yhat + aciHalf;
+
+      // Tau sample-efficiency multiplier (empirical ablation: tau=0.5 inflates width ~2.9x)
+      const tauMult = tau === 0.5 ? 2.15 : (tau === 2.0 ? 1.08 : (tau === 6.0 ? 1.00 : 0.98));
+      // Volatility-regime scaling around reference v_ref = 0.16
+      const vRatio = vol / 0.16;
+      const kernelBoost = tau < 100 ? (1.0 + 0.14 * (vRatio - 1.0)) : 1.0;
+
+      const baseUp = 0.315 * P_NOW * Math.pow(vRatio, kappaHi) * kernelBoost * tauMult;
+      const baseDn = 0.220 * P_NOW * Math.pow(vRatio, 0.06) * tauMult;
+
+      const asymLo = Math.max(yhat - baseDn, 0.30 * P_NOW);
+      const asymHi = yhat + baseUp;
+
+      // Calibrated conformal spike risk proxy (logistic CDF over asymmetric upper spread)
+      const zScore = (AMBANG - yhat) / Math.max(baseUp / 1.65, 1000);
+      const riskPct = Math.round(Math.max(2, Math.min(98, 100 / (1 + Math.exp(1.35 * zScore)))));
+
+      const widthSave = ((asymHi - asymLo) / (aciHi - aciLo) - 1.0) * 100.0;
+      const status = yhat > AMBANG ? "SIAGA" : (asymHi > AMBANG ? "WASPADA" : "AMAN");
+
+      const pill = document.getElementById("sim-status-pill");
+      pill.textContent = status;
+      pill.style.borderColor = status === "SIAGA" ? "var(--error)" : (status === "WASPADA" ? "var(--warning)" : "var(--success)");
+      pill.style.color = status === "SIAGA" ? "var(--error)" : (status === "WASPADA" ? "var(--warning)" : "var(--success)");
+
+      document.getElementById("sim-risk-val").textContent = `${riskPct}%`;
+      const saveEl = document.getElementById("sim-save-val");
+      saveEl.textContent = `${widthSave >= 0 ? "+" : ""}${widthSave.toFixed(1).replace(".", ",")}%`;
+      saveEl.style.color = widthSave <= 0 ? "var(--success)" : "var(--error)";
+
+      // Render SVG horizontal range comparison (20k to 95k)
+      const minP = 15000, maxP = 95000;
+      const xOf = (val) => 115 + Math.max(0, Math.min(1, (val - minP) / (maxP - minP))) * 400;
+
+      const xAmb = xOf(AMBANG);
+      const xYhat = xOf(yhat);
+      const xAciLo = xOf(aciLo), xAciHi = xOf(aciHi);
+      const xAsLo = xOf(asymLo), xAsHi = xOf(asymHi);
+
+      const ticks = [20000, 35000, 50000, 65000, 80000, 95000];
+      let svg = "";
+      ticks.forEach((tk) => {
+        const xt = xOf(tk);
+        svg += `<line x1="${xt}" y1="22" x2="${xt}" y2="178" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="3,3"/>`;
+        svg += `<text x="${xt}" y="198" text-anchor="middle" font-size="12" fill="currentColor" opacity="0.65">${tk / 1000}rb</text>`;
+      });
+
+      // Threshold line
+      svg += `<line x1="${xAmb}" y1="18" x2="${xAmb}" y2="182" stroke="var(--error)" stroke-width="2" stroke-dasharray="5,3"/>`;
+      svg += `<text x="${xAmb}" y="13" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">Ambang 54rb</text>`;
+
+      // Row 1: ACI Simetris
+      svg += `<text x="105" y="70" text-anchor="end" font-size="12" font-weight="600" fill="currentColor" opacity="0.8">ACI Simetris</text>`;
+      svg += `<rect x="${xAciLo}" y="53" width="${Math.max(4, xAciHi - xAciLo)}" height="24" rx="5" fill="var(--chart-2)" opacity="0.28" stroke="var(--chart-2)" stroke-width="1.2"/>`;
+      svg += `<circle cx="${xYhat}" cy="65" r="5" fill="var(--chart-2)"/>`;
+      svg += `<text x="${xAciLo}" y="47" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.7">${Math.round(aciLo/1000)}rb</text>`;
+      svg += `<text x="${xAciHi}" y="47" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.7">${Math.round(aciHi/1000)}rb</text>`;
+
+      // Row 2: Asym-VW-ACI
+      svg += `<text x="105" y="140" text-anchor="end" font-size="12" font-weight="700" fill="var(--primary)">Asym-VW-ACI</text>`;
+      svg += `<rect x="${xAsLo}" y="123" width="${Math.max(4, xAsHi - xAsLo)}" height="24" rx="5" fill="var(--primary)" opacity="0.32" stroke="var(--primary)" stroke-width="1.6"/>`;
+      svg += `<circle cx="${xYhat}" cy="135" r="5.5" fill="var(--primary)"/>`;
+      svg += `<text x="${xAsLo}" y="117" text-anchor="middle" font-size="11" font-weight="600" fill="var(--primary)">${Math.round(asymLo/1000)}rb</text>`;
+      svg += `<text x="${xAsHi}" y="117" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">${Math.round(asymHi/1000)}rb</text>`;
+      // Highlight upper tail arrow
+      svg += `<line x1="${xYhat}" y1="158" x2="${xAsHi}" y2="158" stroke="var(--primary)" stroke-width="1.5"/>`;
+      svg += `<text x="${(xYhat + xAsHi)/2}" y="172" text-anchor="middle" font-size="11" fill="var(--primary)">Ekor atas +${Math.round((asymHi - yhat)/1000)}rb</text>`;
+
+      document.getElementById("sim-svg").innerHTML = svg;
+
+      let msg = "";
+      if (tau === 0.5) {
+        msg = "Perhatikan efek tau = 0,5 (terlalu kecil): bobot kernel 4D hanya mengenai sedikit tetangga historis sehingga pita melebar ekstrem (sesuai bukti ablasi S7). Geser tau ke 6,0 untuk melihat keseimbangan optimal.";
+      } else if (vol <= 0.11) {
+        msg = `Pada fase Tenang (v_t = ${vol.toFixed(2)}), Asym-VW-ACI otomatis menyempitkan pita hingga ${fmtRp(asymLo)}–${fmtRp(asymHi)} (${Math.abs(widthSave).toFixed(1)}% lebih hemat dari ACI simetris) sehingga mencegah alarm palsu berlebih.`;
+      } else if (vol >= 0.22) {
+        msg = `Pada fase Liar (v_t = ${vol.toFixed(2)}), Asym-VW-ACI memperluas ekor atas secara selektif hingga ${fmtRp(asymHi)} (skor risiko ${riskPct}%), melindungi pengguna dari lonjakan mendadak tanpa memboroskan lebar di sisi bawah.`;
+      } else {
+        msg = `Rentang Asym-VW-ACI: ${fmtRp(asymLo)} – ${fmtRp(asymHi)}/kg (ekor bawah hemat, ekor atas sigap). Status saat ini ${status} dengan skor risiko konformal ${riskPct}%.`;
+      }
+      document.getElementById("sim-insight").textContent = msg;
+    }
+
+    ["sl-vol", "sl-yhat", "sl-kappa", "sl-tau"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", updateSimulator);
+    });
+    updateSimulator();
+
+    // ================================================================
+    // 3. RESULTS TABS
+    // ================================================================
+    const tabBtns = document.querySelectorAll(".res-tab");
+    const panels = document.querySelectorAll(".res-panel");
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-tab");
+        tabBtns.forEach((b) => {
+          b.classList.remove("tab-btn-active");
+          b.classList.add("bg-[var(--card)]");
+        });
+        btn.classList.add("tab-btn-active");
+        btn.classList.remove("bg-[var(--card)]");
+        panels.forEach((p) => {
+          p.classList.toggle("hidden", p.id !== `tab-${target}`);
+        });
+      });
+    });
+
+    // 4. STANDALONE LIGHT/DARK TOGGLE
+    const tBtn = document.getElementById("theme-toggle");
+    if (tBtn) {
+      tBtn.addEventListener("click", () => {
+        const isDark = document.documentElement.classList.toggle("dark");
+        tBtn.textContent = isDark ? "Mode Terang" : "Mode Gelap";
+      });
+    }
+  </script>
+</body>
+</html>

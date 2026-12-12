@@ -1,0 +1,8 @@
+streamlit>=1.57.0
+pandas
+numpy
+pyarrow
+pydeck
+requests
+scikit-learn
+scipy

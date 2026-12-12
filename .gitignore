@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+hasil/alerts/
+hasil/paper_fig/
+panel_cuaca_jatim_daily.csv
+*.docx
